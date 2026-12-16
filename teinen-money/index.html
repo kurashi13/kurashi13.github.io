@@ -63,7 +63,7 @@ footer{font-size:14px;color:var(--muted);margin-top:20px;border-top:1px solid va
 <header>
 <div class="brand">定年・マネー判定所 ／ 判定所の道具箱（全員開放・登録なし）</div>
 <h1>年金 繰上げ／繰下げ 分岐計算</h1>
-<div class="ver">試作05 ｜ 制度バージョン：令和8年度時点の率で確認（2026-12-16）＋2027年の変更点・注意点（一次資料で最終照合済み）＋手取り概算（全国標準ベースの目安） ｜ 入力値はこの端末の中だけで計算し、送信・保存しません</div>
+<div class="ver">試作06 ｜ 制度バージョン：令和8年度時点の率で確認（2026-12-16）＋2027年の変更点・注意点（一次資料で最終照合済み）＋手取り概算（全国標準ベースの目安）＋加給年金（配偶者分） ｜ 入力値はこの端末の中だけで計算し、送信・保存しません</div>
 </header>
 
 <div class="steps">
@@ -87,6 +87,33 @@ footer{font-size:14px;color:var(--muted);margin-top:20px;border-top:1px solid va
 <label for="ageB" style="margin-top:10px">比べる開始年齢 B</label>
 <select id="ageB"></select>
 </div>
+</div>
+<div style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px">
+<label for="kakyuMode">加給年金（配偶者分）</label>
+<select id="kakyuMode">
+<option value="none" selected>なし</option>
+<option value="auto">あり（本人の生年月日から自動計算）</option>
+<option value="direct">あり（金額が分かっているので直接入力）</option>
+</select>
+<div class="note">厚生年金の被保険者期間が原則20年以上で、65歳時点で生計を維持している65歳未満の配偶者がいるときに、老齢厚生年金に加算される「家族手当」のような年金です。加算には届出が必要です。</div>
+<div id="kakyuAuto" style="display:none;margin-top:10px">
+<label for="kakyuBirth">本人の生年月日（特別加算は配偶者ではなく本人の生年月日で決まります）</label>
+<select id="kakyuBirth">
+<option value="423700" selected>昭和18年4月2日以後 ― 年423,700円（243,800円＋特別加算179,900円）</option>
+<option value="387700">昭和17年4月2日〜昭和18年4月1日 ― 年387,700円（243,800円＋特別加算143,900円）</option>
+<option value="351800">昭和16年4月2日〜昭和17年4月1日 ― 年351,800円（243,800円＋特別加算108,000円）</option>
+<option value="315700">昭和15年4月2日〜昭和16年4月1日 ― 年315,700円（243,800円＋特別加算71,900円）</option>
+<option value="279800">昭和9年4月2日〜昭和15年4月1日 ― 年279,800円（243,800円＋特別加算36,000円）</option>
+</select>
+<div class="note">金額は令和8年4月からの額（日本年金機構「加給年金額と振替加算」）。昭和9年4月1日以前生まれの方には特別加算がありません。</div>
+</div>
+<div id="kakyuDirectWrap" style="display:none;margin-top:10px">
+<label for="kakyuDirect">加給年金の年額（円／年）</label>
+<input type="number" id="kakyuDirect" value="" placeholder="例：423700" min="0" step="100">
+<div class="note">年金証書やねんきん定期便などで金額が分かっている場合は、その年額を入れてください。</div>
+</div>
+<div class="note" id="kakyuInfo" style="margin-top:10px"></div>
+<div class="note" style="margin-top:6px">加給年金の扱い：繰上げの減額・繰下げの増額の対象ではありません。繰上げても65歳から満額が加算され（前倒しはできません）、繰下げの待機中は受け取れず、受給を始めたときから加算されます。配偶者が65歳になると加給年金は終わります（代わりに配偶者自身の年金に振替加算が付く場合があります）。この計算では「配偶者が65歳未満の間は加給年金が続く」前提で計算します。子への加給年金は含めていません。配偶者が厚生年金20年以上の受給権を持つ場合などは加給年金が支給停止になることがあります。</div>
 </div>
 </div>
 
@@ -119,7 +146,7 @@ footer{font-size:14px;color:var(--muted);margin-top:20px;border-top:1px solid va
 <div class="card">
 <div class="big">月額の大きさ比べ</div>
 <div id="bars"></div>
-<div class="note">棒の長さが月額の大きさです。65歳開始を基準に、早く始めるとこれだけ減り、遅らせるとこれだけ増えます。</div>
+<div class="note">棒の長さが月額の大きさです。65歳開始を基準に、早く始めるとこれだけ減り、遅らせるとこれだけ増えます。加給年金を設定した場合、65歳以上の開始年齢の月額には加給年金（月額換算）を含みます（65歳より前に始める年齢の月額には含まれません）。</div>
 </div>
 
 <div class="card">
@@ -128,11 +155,12 @@ footer{font-size:14px;color:var(--muted);margin-top:20px;border-top:1px solid va
 <thead><tr><th>受給開始</th><th>増減率</th><th>月額</th><th>65歳開始と累計が並ぶ年齢</th><th>85歳までの累計</th></tr></thead>
 <tbody id="tbody"></tbody>
 </table>
+<div class="note">月額は受給開始直後の額です。加給年金を設定した場合、65歳以上の開始年齢には加給年金（月額換算）を含みます。繰上げで65歳より前に始める場合、加給年金は65歳から加算されるため開始直後の月額には含まれませんが、累計（85歳までの累計・分岐）には65歳以降分を含めて計算しています。</div>
 </div>
 
 <div class="card">
 <div class="big">手取り概算（年金から引かれる税金・保険料）</div>
-<p>上の「65歳で受け取る場合の年金額（月額）」を、実際に受け取る月額として計算します。繰上げ・繰下げ後の月額で見たいときは、その月額を上に入れてください。配偶者の年金額を入れると、夫婦世帯として計算します（保険料は1人世帯と夫婦世帯で変わります）。</p>
+<p>上の「65歳で受け取る場合の年金額（月額）」を、実際に受け取る月額として計算します。繰上げ・繰下げ後の月額で見たいときは、その月額を上に入れてください。配偶者の年金額を入れると、夫婦世帯として計算します（保険料は1人世帯と夫婦世帯で変わります）。加給年金を設定した場合は、本人の年金額に加給年金（月額換算）を含めて計算します（加給年金も公的年金等の収入として税金・保険料の計算に入ります）。</p>
 <div class="row">
 <div>
 <label for="spouse">配偶者の年金額（月額・円）※任意</label>
@@ -189,12 +217,12 @@ footer{font-size:14px;color:var(--muted);margin-top:20px;border-top:1px solid va
 <div class="card">
 <div class="big">この計算に入っていないもの（重要）</div>
 <div class="chips">
-<span class="chip"><span class="bang">!</span>加給年金</span>
 <span class="chip"><span class="bang">!</span>在職老齢年金の支給停止</span>
 <span class="chip"><span class="bang">!</span>遺族年金への影響</span>
 </div>
 <p class="note" style="font-size:16px;color:var(--ink)">
 上の分岐計算は単純計算です。実際の損得は上の項目で動きます。「分岐年齢＝正解」ではありません。判定の仕方と注意点は解説動画で扱います。<br>
+加給年金（配偶者分）は、一番上の入力で設定すると分岐計算と手取り概算の両方に反映されます（子への加給年金は含めていません）。<br>
 税金（所得税・住民税）と保険料（介護保険料・国民健康保険料／後期高齢者医療保険料）は、上の「手取り概算」で全国標準ベースの目安を別途計算しています（分岐計算そのものには含めていません）。
 </p>
 </div>
@@ -215,7 +243,8 @@ footer{font-size:14px;color:var(--muted);margin-top:20px;border-top:1px solid va
 <footer>
 出典：日本年金機構「年金の繰上げ受給」「年金の繰下げ受給」（減額率 1か月あたり0.4%＝昭和37年4月2日以降生まれ／増額率 1か月あたり0.7%）。
 率・式は一次資料で確認済みの範囲だけを使っています（確認リスト方式）。制度が変わったら前提を更新し、訂正は公開台帳に残します。<br>
-試作05（2026-12-16、手取り概算を追加：配偶者の年金額の入力、65〜74歳／75歳以上の年齢区分、介護保険料・医療保険料・所得税・住民税の概算と手取り月額。試作04で競合調査を踏まえ図解を追加、試作03で2027年の変更点を一次資料で最終照合し精度修正済み）｜ 定年・マネー判定所<br>
+加給年金の出典：日本年金機構「加給年金額と振替加算」（配偶者加給年金額 令和8年4月から年243,800円、特別加算は受給権者本人の生年月日に応じて36,000円〜179,900円）。繰上げ時の加算開始（65歳から・前倒し不可）は厚生年金保険法附則第7条の3による第44条の読み替えに基づきます。<br>
+試作06（2026-12-16、加給年金（配偶者分）を追加：本人の生年月日から特別加算込みの年額を自動計算、または年額の直接入力。分岐計算では65歳から満額を加算し、手取り概算では本人の年金額に含めて計算。試作05で手取り概算を追加、試作04で競合調査を踏まえ図解を追加、試作03で2027年の変更点を一次資料で最終照合し精度修正済み）｜ 定年・マネー判定所<br>
 手取り概算の出典：厚生労働省「第9期介護保険事業計画期間における介護保険の第1号保険料について」（基準額の全国平均 月6,225円・令和6〜8年度）、後期高齢者医療の令和6・7年度の全国平均水準（均等割47,300円・所得割率9.67%・限度額80万円）、国税庁 No.1600「公的年金等の課税関係」・国税庁「源泉所得税の改正のあらまし（令和8年4月）」（所得税の基礎控除）。国民健康保険料は自治体差が大きいため、政令の限度額・軽減の考え方に基づくモデル自治体の目安です。<br>
 2027年の変更点の出典（一次資料で最終照合済み・2026-12-16）：厚生労働省「私的年金制度改正の概要」、厚生労働省「厚生年金等の標準報酬月額の上限の段階的引上げについて」、厚生労働省「社会保険適用拡大特設サイト」・日本年金機構の案内。令和9年度の年金額等は2027年1月下旬公表見通しのため「公表待ち」と明記し、確定値としては書いていません。
 </footer>
@@ -240,6 +269,33 @@ const m=monthly(base,startAge), S=startAge*12, B=780;
 const T=(startAge<65)? (B - (m/base)*S)/(1-(m/base)): ((m/base)*S - B)/((m/base)-1);
 return T/12;
 }
+// ===== 加給年金（配偶者分） =====
+// 加給年金は減額・増額の対象外。開始月は「65歳」と「受給開始」の遅い方（繰上げても65歳から、繰下げ待機中は受け取れない）
+function kakyuAnnual(){
+const mode=$('kakyuMode').value;
+if(mode==='auto') return Number($('kakyuBirth').value)||0;
+if(mode==='direct') return Math.max(0,Number($('kakyuDirect').value)||0);
+return 0;
+}
+function cumK(base, startAge, ageMonths, kM){
+let total=cum(base,startAge,ageMonths);
+const kStart=Math.max(780, startAge*12);
+if(ageMonths>kStart) total+=kM*(ageMonths-kStart);
+return total;
+}
+function breakevenNumeric(base, early, late, kM){
+// late開始の累計が early開始の累計を上回る最初の年齢（年・月単位まで）。なければ null
+const startM=late*12;
+for(let am=startM+1; am<=130*12; am++){
+if(cumK(base,late,am,kM)-cumK(base,early,am,kM)>=0) return am/12;
+}
+return null;
+}
+function breakevenVs65K(base, startAge, kM){
+if(startAge===65) return null;
+if(kM===0) return breakevenVs65(base,startAge);
+return startAge<65? breakevenNumeric(base,startAge,65,kM) : breakevenNumeric(base,65,startAge,kM);
+}
 function fmtYen(v){return Math.round(v).toLocaleString('ja-JP')+'円'}
 function fmtAge(a){
 if(a===null) return '―（基準）';
@@ -254,17 +310,26 @@ fillSelect($('ageA'),60); fillSelect($('ageB'),70);
 function render(){
 const base=Math.max(0,Number($('base').value)||0);
 const A=Number($('ageA').value), B=Number($('ageB').value);
+const kA=kakyuAnnual(), kM=kA/12;
+// 加給年金の入力欄の表示切替と金額表示
+$('kakyuAuto').style.display=$('kakyuMode').value==='auto'?'block':'none';
+$('kakyuDirectWrap').style.display=$('kakyuMode').value==='direct'?'block':'none';
+$('kakyuInfo').textContent=kA>0? '加給年金：年 '+fmtYen(kA)+'（月額換算 約'+fmtYen(kM)+'）。65歳から（繰下げの場合は受給開始から）満額を加算して計算しています。65歳より前に受け取り始める年齢の月額には含まれません。' : '';
 // table
 const tb=$('tbody'); tb.innerHTML='';
 for(let a=60;a<=75;a++){
-const m=monthly(base,a), rate=((m/base)-1)*100;
+const m=monthly(base,a)+(a>=65?kM:0), rate=((monthly(base,a)/base)-1)*100;
 const tr=document.createElement('tr');
 if(a===65) tr.className='hl';
-tr.innerHTML='<td>'+a+'歳</td><td>'+(rate>0?'+':'')+rate.toFixed(1)+'%</td><td>'+fmtYen(m)+'</td><td>'+fmtAge(breakevenVs65(base,a))+'</td><td>'+fmtYen(cum(base,a,85*12))+'</td>';
+tr.innerHTML='<td>'+a+'歳</td><td>'+(rate>0?'+':'')+rate.toFixed(1)+'%</td><td>'+fmtYen(m)+'</td><td>'+fmtAge(breakevenVs65K(base,a,kM))+'</td><td>'+fmtYen(cumK(base,a,85*12,kM))+'</td>';
 tb.appendChild(tr);
 }
 // judge text
 const beAB=(()=>{ // breakeven between A and B
+if(kM>0){
+if(A===B) return null;
+return breakevenNumeric(base, Math.min(A,B), Math.max(A,B), kM);
+}
 const mA=monthly(base,A), mB=monthly(base,B);
 if(mA===mB) return null;
 const T=(mB*(B*12)-mA*(A*12))/(mB-mA);
@@ -272,7 +337,7 @@ return T/12;
 })();
 const j=$('judge');
 if(beAB && beAB>Math.max(A,B) && beAB<110){
-j.innerHTML='<div class="judge"><span class="big">'+A+'歳開始 と '+B+'歳開始 の分岐は '+fmtAge(beAB)+'</span><br>それより長く受け取るなら、月額の大きい方の累計が上回ります。ただし税・保険料等は含まない単純計算です。</div>';
+j.innerHTML='<div class="judge"><span class="big">'+A+'歳開始 と '+B+'歳開始 の分岐は '+fmtAge(beAB)+'</span><br>それより長く受け取るなら、月額の大きい方の累計が上回ります。ただし税・保険料は含まない単純計算です。'+(kM>0?'加給年金は65歳から（繰下げの場合は受給開始から）満額を加算しています。':'')+'</div>';
 } else {
 j.innerHTML='<div class="judge red">この組み合わせでは、現実的な年齢の範囲で累計は逆転しません（月額の大きい方が累計でも上回り続けます）。</div>';
 }
@@ -282,19 +347,19 @@ $('pinA').style.left=pos(A); $('pinA').textContent='A '+A+'歳';
 $('pinB').style.left=pos(B); $('pinB').textContent='B '+B+'歳';
 // monthly bars
 const ages=[...new Set([60,65,70,75,A,B])].sort((x,y)=>x-y);
-const maxM=monthly(base,75)||1;
+const maxM=(monthly(base,75)+kM)||1;
 $('bars').innerHTML=ages.map(a=>{
-const m=monthly(base,a), rate=((m/base)-1)*100;
+const m=monthly(base,a)+(a>=65?kM:0), rate=((monthly(base,a)/base)-1)*100;
 const cls=a<65?'bf down':(a===65?'bf base':'bf');
 return '<div class="bar-row"><div class="bl">'+a+'歳</div><div class="bt"><div class="'+cls+'" style="width:'+(m/maxM*100)+'%"></div></div><div class="bv">'+fmtYen(m)+'（'+(rate>0?'+':'')+rate.toFixed(1)+'%）</div></div>';
 }).join('');
-draw(base,A,B,beAB);
+draw(base,A,B,beAB,kM);
 }
-function draw(base,A,B,beAB){
+function draw(base,A,B,beAB,kM){
 const c=$('chart'), ctx=c.getContext('2d');
 const W=c.width,H=c.height,padL=70,padB=36,padT=14,padR=10;
 ctx.clearRect(0,0,W,H);
-const maxAge=95, maxCum=cum(base,Math.max(A,B,65),maxAge*12)*1.05 || 1;
+const maxAge=95, maxCum=cumK(base,Math.max(A,B,65),maxAge*12,kM)*1.05 || 1;
 const X=age=>padL+(age-60)/(maxAge-60)*(W-padL-padR);
 const Y=v=>H-padB-(v/maxCum)*(H-padT-padB);
 ctx.strokeStyle='#ccc'; ctx.fillStyle='#666'; ctx.font='12px sans-serif';
@@ -303,13 +368,13 @@ for(let i=0;i<=4;i++){const v=maxCum*i/4;ctx.beginPath();ctx.moveTo(padL,Y(v));c
 const series=[[65,'#888',2],[A,'#0b5fa5',3],[B,'#c0392b',3]];
 series.forEach(([age,color,w])=>{
 ctx.strokeStyle=color; ctx.lineWidth=w; ctx.beginPath();
-for(let am=age*12;am<=maxAge*12;am+=6){const x=X(am/12), y=Y(cum(base,age,am)); if(am===age*12)ctx.moveTo(x,y); else ctx.lineTo(x,y);}
+for(let am=age*12;am<=maxAge*12;am+=6){const x=X(am/12), y=Y(cumK(base,age,am,kM)); if(am===age*12)ctx.moveTo(x,y); else ctx.lineTo(x,y);}
 ctx.stroke();
-ctx.fillStyle=color; ctx.fillText(age+'歳開始', X(Math.min(maxAge-6,age+8)), Y(cum(base,age,(Math.min(maxAge-6,age+8))*12))-8);
+ctx.fillStyle=color; ctx.fillText(age+'歳開始', X(Math.min(maxAge-6,age+8)), Y(cumK(base,age,(Math.min(maxAge-6,age+8))*12,kM))-8);
 });
 // breakeven callout
 if(beAB && beAB>Math.max(A,B) && beAB<maxAge){
-const bx=X(beAB), by=Y(cum(base,A,beAB*12));
+const bx=X(beAB), by=Y(cumK(base,A,beAB*12,kM));
 ctx.strokeStyle='#333'; ctx.setLineDash([5,4]); ctx.lineWidth=1;
 ctx.beginPath(); ctx.moveTo(bx,padT); ctx.lineTo(bx,H-padB); ctx.stroke(); ctx.setLineDash([]);
 ctx.fillStyle='#333'; ctx.beginPath(); ctx.arc(bx,by,6,0,Math.PI*2); ctx.fill();
@@ -371,7 +436,7 @@ if(judge所得<=430000+560000*n) return 0.2;
 return 0;
 }
 function calcNet(){
-const selfM=Math.max(0,Number($('base').value)||0);
+const selfM=Math.max(0,Number($('base').value)||0)+kakyuAnnual()/12; // 加給年金は本人の公的年金等の収入に含める
 const hasSpouse=$('spouse').value!==''&&(Number($('spouse').value)||0)>0;
 const spouseM=hasSpouse?Math.max(0,Number($('spouse').value)||0):0;
 const band=$('ageBand').value;
@@ -448,6 +513,7 @@ $('netSummary').textContent='年金 月'+fmtYen(grossM).replace('円','')+'円�
 }
 ['base','ageA','ageB'].forEach(id=>{$(id).addEventListener('input',render);$(id).addEventListener('change',render);});
 ['base','spouse','ageBand'].forEach(id=>{$(id).addEventListener('input',renderNet);$(id).addEventListener('change',renderNet);});
+['kakyuMode','kakyuBirth','kakyuDirect'].forEach(id=>{$(id).addEventListener('input',()=>{render();renderNet();});$(id).addEventListener('change',()=>{render();renderNet();});});
 render();
 renderNet();
 </script>
