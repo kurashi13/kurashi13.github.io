@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>加給年金 もらえる？金額チェック｜定年・マネー判定所</title>
+<style>
+:root{--ink:#1a1a1a;--muted:#666;--line:#ddd;--accent:#0b5fa5;--accent2:#c0392b;--bg:#f7f5f0;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;font-size:18px}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+header{border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:6px}
+.brand{font-size:15px;color:var(--muted);letter-spacing:.08em}
+h1{font-size:28px;margin:4px 0 2px;line-height:1.4}
+.ver{font-size:14px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin:14px 0}
+label{font-weight:700;display:block;margin-bottom:6px;font-size:17px}
+input[type=number]{width:100%;font-size:22px;padding:12px;border:1px solid #bbb;border-radius:8px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row>div{flex:1;min-width:200px}
+select{width:100%;font-size:19px;padding:12px;border:1px solid #bbb;border-radius:8px;background:#fff}
+.big{font-size:23px;font-weight:700}
+.note{font-size:15px;color:var(--muted)}
+.judge{border-left:5px solid var(--accent);background:#eef5fb;padding:14px 16px;border-radius:6px}
+.judge.red{border-left-color:var(--accent2);background:#fdf0ee}
+.warn{color:var(--accent2);font-weight:700;font-size:16px;margin-top:8px}
+footer{font-size:14px;color:var(--muted);margin-top:20px;border-top:1px solid var(--line);padding-top:10px}
+.steps{display:flex;align-items:stretch;gap:8px;margin:14px 0 4px;flex-wrap:wrap}
+.step{flex:1;min-width:150px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px}
+.step b{display:block;font-size:18px;margin-bottom:2px}
+.step .n{display:inline-block;background:var(--accent);color:#fff;border-radius:50%;width:26px;height:26px;line-height:26px;text-align:center;font-weight:700;margin-right:6px}
+.arrow{align-self:center;font-size:20px;color:var(--muted)}
+a{color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{background:#f0ede6}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand">定年・マネー判定所 ／ 判定所の道具箱（全員開放・登録なし）</div>
+<h1>加給年金 もらえる？金額チェック</h1>
+<div class="ver">初版（2026-12-16）｜ 金額は令和8年4月からの額 ｜ 入力値はこの端末の中だけで計算し、送信・保存しません</div>
+</header>
+
+<div class="steps">
+<div class="step"><span class="n">1</span><b>本人の区分を選ぶ</b>生年月日と厚生年金の期間</div>
+<div class="arrow">→</div>
+<div class="step"><span class="n">2</span><b>配偶者を入れる</b>年齢と、配偶者自身の年金</div>
+<div class="arrow">→</div>
+<div class="step"><span class="n">3</span><b>判定を見る</b>もらえるか・年額・いつまでか</div>
+</div>
+
+<div class="card">
+<div class="row">
+<div>
+<label>本人の生年月日（特別加算は本人の生年月日で決まります）</label>
+<select id="band">
+<option value="179900">昭和18年4月2日以後</option>
+<option value="143900">昭和17年4月2日〜昭和18年4月1日</option>
+<option value="108000">昭和16年4月2日〜昭和17年4月1日</option>
+<option value="71900">昭和15年4月2日〜昭和16年4月1日</option>
+<option value="36000">昭和9年4月2日〜昭和15年4月1日</option>
+</select>
+</div>
+<div>
+<label>本人の厚生年金の被保険者期間</label>
+<select id="period">
+<option value="20plus">20年以上ある</option>
+<option value="tokurei">15〜19年（中高齢の特例に当たるかもしれない）</option>
+<option value="under">20年未満</option>
+</select>
+</div>
+</div>
+<div class="row" style="margin-top:12px">
+<div>
+<label>配偶者の年齢（いま何歳ですか）</label>
+<input type="number" id="spouseAge" value="60" min="0" max="110">
+</div>
+<div>
+<label>配偶者自身の年金の権利</label>
+<select id="spouseRight">
+<option value="none">厚生年金20年以上の権利はない／障害年金はない</option>
+<option value="has">厚生年金20年以上の老齢年金の権利がある、または障害年金を受けられる</option>
+</select>
+</div>
+</div>
+<div style="margin-top:12px">
+<label>生計維持（配偶者の前年の収入が850万円未満、または所得が655万5,000円未満が目安）</label>
+<select id="seikei">
+<option value="yes">目安を満たす</option>
+<option value="no">目安を満たさない</option>
+</select>
+</div>
+</div>
+
+<div class="card">
+<div class="big">判定</div>
+<div class="judge" id="judgeBox"><span id="judgeText">―</span></div>
+<p id="detail" style="font-size:19px;margin:12px 0 0"></p>
+<p class="note" id="furikaeNote"></p>
+</div>
+
+<div class="card">
+<div class="big">特別加算の表（令和8年4月から）</div>
+<table>
+<tr><th>受給権者（本人）の生年月日</th><th>特別加算</th><th>配偶者分の合計</th></tr>
+<tr><td>昭和9年4月2日〜昭和15年4月1日</td><td>36,000円</td><td>279,800円</td></tr>
+<tr><td>昭和15年4月2日〜昭和16年4月1日</td><td>71,900円</td><td>315,700円</td></tr>
+<tr><td>昭和16年4月2日〜昭和17年4月1日</td><td>108,000円</td><td>351,800円</td></tr>
+<tr><td>昭和17年4月2日〜昭和18年4月1日</td><td>143,900円</td><td>387,700円</td></tr>
+<tr><td>昭和18年4月2日以後</td><td>179,900円</td><td>423,700円</td></tr>
+</table>
+<p class="note">配偶者分の本体は年243,800円です。今から65歳になる人は、ほぼ全員が一番下の区分（合計423,700円）に当たります。</p>
+</div>
+
+<div class="card">
+<p style="font-size:17px"><a href="https://www.youtube.com/@TeinenMoneyHanteisho?sub_confirmation=1"><strong>YouTube「定年・マネー判定所」をチャンネル登録</strong></a><br>制度が変わったら、この計算の前提を更新して動画でお知らせします。</p>
+<p class="note">この判定は概算です。生計維持の認定、中高齢の特例、令和4年4月の経過措置など、個別の事情で結果が変わります。最終確認は年金事務所・ねんきんダイヤル（0570-05-1165）でしてください。出典：日本年金機構「加給年金額と振替加算」（2026年11月30日更新、令和8年4月からの額）。</p>
+</div>
+
+<footer>
+定年・マネー判定所 ／ 判定所の道具箱： <a href="https://kurashi13.github.io/">kurashi13.github.io</a>（本拠地は くらし13 <a href="https://kurashi13.com">kurashi13.com</a>）
+</footer>
+</div>
+
+<script>
+// === LOGIC START ===
+function computeKakyu(inp) {
+  var BASE = 243800;
+  var annual = BASE + inp.special;
+  var years = Math.max(0, 65 - inp.spouseAge);
+  if (inp.period === "under") {
+    return {status: "対象外", annual: 0, years: 0, total: 0,
+      msg: "本人の厚生年金の被保険者期間が20年未満のため、加給年金は付きません。"};
+  }
+  if (inp.spouseAge >= 65) {
+    return {status: "終了", annual: 0, years: 0, total: 0,
+      msg: "配偶者が65歳になると、配偶者分の加給年金は終わります。代わりに、条件を満たせば配偶者自身の老齢基礎年金に振替加算が付きます（対象は昭和41年4月1日までに生まれた人だけです）。"};
+  }
+  if (inp.spouseRight === "has") {
+    return {status: "支給停止", annual: 0, years: years, total: 0,
+      msg: "配偶者自身に厚生年金20年以上の老齢年金の権利がある（または障害年金を受けられる）間は、加給年金は支給停止で0円です。2022年4月からは、実際に受け取っていなくても権利があるだけで止まります。"};
+  }
+  if (inp.seikei === "no") {
+    return {status: "対象外の可能性", annual: 0, years: years, total: 0,
+      msg: "生計維持の収入の目安（前年の収入850万円未満、または所得655万5,000円未満）を満たさないため、加給年金は付かない可能性があります。個別の認定は年金事務所で確認してください。"};
+  }
+  var note = inp.period === "tokurei" ? "（中高齢の特例に当たる場合の判定です。特例の当てはまりは年金事務所で確認してください）" : "";
+  return {status: "もらえます", annual: annual, years: years, total: annual * years,
+    msg: "年" + annual.toLocaleString() + "円（月 約" + Math.round(annual / 12).toLocaleString() + "円）。配偶者が65歳になるまで、あと" + years + "年。合計は約" + (annual * years).toLocaleString() + "円です。" + note};
+}
+// === LOGIC END ===
+function render() {
+  var inp = {
+    special: parseInt(document.getElementById("band").value, 10),
+    period: document.getElementById("period").value,
+    spouseAge: parseInt(document.getElementById("spouseAge").value || "0", 10),
+    spouseRight: document.getElementById("spouseRight").value,
+    seikei: document.getElementById("seikei").value
+  };
+  var r = computeKakyu(inp);
+  var box = document.getElementById("judgeBox");
+  document.getElementById("judgeText").textContent = "判定：" + r.status;
+  box.className = "judge" + ((r.status === "もらえます") ? "" : " red");
+  document.getElementById("detail").textContent = r.msg;
+  document.getElementById("furikaeNote").textContent =
+    "振替加算の目安：配偶者の生年月日が昭和2年4月1日まで＝年243,100円／昭和18年4月2日〜昭和19年4月1日＝年132,976円／昭和27年4月2日〜昭和28年4月1日＝年74,632円／昭和36年4月2日〜昭和41年4月1日＝年16,335円／昭和41年4月2日以後＝なし。全ての区分は日本年金機構のページで確認できます。";
+}
+["band", "period", "spouseAge", "spouseRight", "seikei"].forEach(function (id) {
+  document.getElementById(id).addEventListener("input", render);
+  document.getElementById(id).addEventListener("change", render);
+});
+render();
+</script>
+</body>
+</html>
