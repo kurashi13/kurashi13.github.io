@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>年金 繰上げ／繰下げ 分岐計算｜定年・マネー判定所</title>
+<style>
+:root{--ink:#1a1a1a;--muted:#666;--line:#ddd;--accent:#0b5fa5;--accent2:#c0392b;--bg:#f7f5f0;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+header{border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:6px}
+.brand{font-size:13px;color:var(--muted);letter-spacing:.08em}
+h1{font-size:24px;margin:4px 0 2px}
+.ver{font-size:12px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+label{font-weight:700;display:block;margin-bottom:6px}
+input[type=number]{width:100%;font-size:20px;padding:10px;border:1px solid #bbb;border-radius:8px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row>div{flex:1;min-width:200px}
+select{width:100%;font-size:17px;padding:10px;border:1px solid #bbb;border-radius:8px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{background:#f0ede6}
+tr.hl td{background:#eef5fb;font-weight:700}
+.big{font-size:20px;font-weight:700}
+.note{font-size:13px;color:var(--muted)}
+canvas{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:8px}
+.judge{border-left:5px solid var(--accent);background:#eef5fb;padding:12px 14px;border-radius:6px}
+.judge.red{border-left-color:var(--accent2);background:#fdf0ee}
+footer{font-size:12px;color:var(--muted);margin-top:20px;border-top:1px solid var(--line);padding-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand">定年・マネー判定所 ／ 判定所の道具箱（全員開放・登録なし）</div>
+<h1>年金 繰上げ／繰下げ 分岐計算</h1>
+<div class="ver">試作02 ｜ 制度バージョン：令和8年度時点の率で確認（2026-12-16）＋2027年の変更点・注意点を追加 ｜ 入力値はこの端末の中だけで計算し、送信・保存しません</div>
+</header>
+
+<div class="card">
+<div class="row">
+<div>
+<label for="base">65歳で受け取る場合の年金額（月額・円）</label>
+<input type="number" id="base" value="150000" min="10000" step="1000">
+<div class="note">架空のモデルケースの初期値として15万円を入れています。ご自身の見込み額に変えてください。</div>
+</div>
+<div>
+<label for="ageA">比べる開始年齢 A</label>
+<select id="ageA"></select>
+<label for="ageB" style="margin-top:10px">比べる開始年齢 B</label>
+<select id="ageB"></select>
+</div>
+</div>
+</div>
+
+<div class="card">
+<div class="big">判定：累計受給額のグラフ</div>
+<canvas id="chart" width="800" height="420"></canvas>
+<div class="note">横軸＝年齢、縦軸＝その年齢までに受け取る累計額。線が交わる点が「分岐年齢」です。</div>
+<div id="judge" style="margin-top:12px"></div>
+</div>
+
+<div class="card">
+<div class="big">開始年齢ごとの月額と、65歳開始との分岐</div>
+<table>
+<thead><tr><th>受給開始</th><th>増減率</th><th>月額</th><th>65歳開始と累計が並ぶ年齢</th><th>85歳までの累計</th></tr></thead>
+<tbody id="tbody"></tbody>
+</table>
+</div>
+
+<div class="card">
+<div class="big">2027年の変更点・注意点</div>
+<table>
+<thead><tr><th>時期</th><th>変更点・注意点</th><th>状態</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left">2027年1月下旬</td><td style="text-align:left">令和9年度（2027年度）の年金額・国民年金保険料・在職老齢年金の基準額が公表される見通し。このアプリに入れる「65歳時の月額」は見込み額で、公表後に変わります</td><td style="text-align:left">公表待ち</td></tr>
+<tr><td style="text-align:left">2027年1月26日引落分から</td><td style="text-align:left">iDeCoの掛金上限が引き上げ（2026年12月1日施行）。企業年金なしの会社員は月23,000円→62,000円、第1号は68,000円→75,000円。60歳以上70歳未満の「第5号加入者」が新設され、条件を満たせば70歳直前まで加入できます。年金の受け取り方と合わせて判断が必要です</td><td style="text-align:left">決定済み</td></tr>
+<tr><td style="text-align:left">2027年9月</td><td style="text-align:left">厚生年金の標準報酬月額の上限が65万円→68万円に。関係するのは月給が65万円を超える人で、保険料と将来の年金額の計算が変わります</td><td style="text-align:left">決定済み</td></tr>
+<tr><td style="text-align:left">2027年10月</td><td style="text-align:left">パートの社会保険加入の対象が、厚生年金加入者51人以上の会社→36人以上の会社へ拡大。配偶者がパートで働く家庭は、第3号・扶養の判定に影響します</td><td style="text-align:left">決定済み</td></tr>
+</tbody>
+</table>
+<p class="note" style="font-size:14px;color:var(--ink)">なお、繰上げの減額率（0.4%/月）と繰下げの増額率（0.7%/月）そのものは、2027年の変更点としては挙がっていません。このアプリの計算の土台は2027年も同じ前提で使えますが、年金額そのものは上の改定で動くため、分岐年齢は目安として見てください。</p>
+</div>
+
+<div class="card">
+<div class="big">この計算に入っていないもの（重要）</div>
+<p class="note" style="font-size:14px;color:var(--ink)">
+これは単純計算です。税金（所得税・住民税）、国民健康保険料・介護保険料、加給年金、在職老齢年金による支給停止、遺族年金への影響は含みません。
+実際の損得はこれらで動きます。「分岐年齢＝正解」ではありません。判定の仕方と注意点は解説動画で扱います。
+</p>
+</div>
+
+<footer>
+出典：日本年金機構「年金の繰上げ受給」「年金の繰下げ受給」（減額率 1か月あたり0.4%＝昭和37年4月2日以降生まれ／増額率 1か月あたり0.7%）。
+率・式は一次資料で確認済みの範囲だけを使っています（確認リスト方式）。制度が変わったら前提を更新し、訂正は公開台帳に残します。<br>
+試作02（2026-12-16、2027年の変更点・注意点を追加）｜ 定年・マネー判定所<br>
+2027年の変更点の出典：厚生労働省「2025年の制度改正（年金制度改正法）」に基づく公表資料、および同資料に基づく金融機関・社労士の解説で施行日と金額を確認。令和9年度の年金額等は2027年1月下旬公表見通しのため「公表待ち」と明記し、確定値としては書いていません。
+</footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+function monthly(base, startAge){
+const months=(startAge-65)*12;
+if(months<0) return base*(1-0.004*(-months));
+if(months>0) return base*(1+0.007*months);
+return base;
+}
+function cum(base, startAge, ageMonths){
+const s=startAge*12;
+if(ageMonths<=s) return 0;
+return monthly(base,startAge)*(ageMonths-s);
+}
+function breakevenVs65(base, startAge){
+if(startAge===65) return null;
+const m=monthly(base,startAge), S=startAge*12, B=780;
+const T=(startAge<65)? (B - (m/base)*S)/(1-(m/base)): ((m/base)*S - B)/((m/base)-1);
+return T/12;
+}
+function fmtYen(v){return Math.round(v).toLocaleString('ja-JP')+'円'}
+function fmtAge(a){
+if(a===null) return '―（基準）';
+const y=Math.floor(a), mo=Math.round((a-y)*12);
+if(mo===12) return (y+1)+'歳0か月';
+return y+'歳'+mo+'か月';
+}
+function fillSelect(sel, def){
+for(let a=60;a<=75;a++){const o=document.createElement('option');o.value=a;o.textContent=a+'歳から';if(a===def)o.selected=true;sel.appendChild(o);}
+}
+fillSelect($('ageA'),60); fillSelect($('ageB'),70);
+function render(){
+const base=Math.max(0,Number($('base').value)||0);
+const A=Number($('ageA').value), B=Number($('ageB').value);
+// table
+const tb=$('tbody'); tb.innerHTML='';
+for(let a=60;a<=75;a++){
+const m=monthly(base,a), rate=((m/base)-1)*100;
+const tr=document.createElement('tr');
+if(a===65) tr.className='hl';
+tr.innerHTML='<td>'+a+'歳</td><td>'+(rate>0?'+':'')+rate.toFixed(1)+'%</td><td>'+fmtYen(m)+'</td><td>'+fmtAge(breakevenVs65(base,a))+'</td><td>'+fmtYen(cum(base,a,85*12))+'</td>';
+tb.appendChild(tr);
+}
+// judge text
+const beAB=(()=>{ // breakeven between A and B
+const mA=monthly(base,A), mB=monthly(base,B);
+if(mA===mB) return null;
+const T=(mB*(B*12)-mA*(A*12))/(mB-mA);
+return T/12;
+})();
+const j=$('judge');
+if(beAB && beAB>Math.max(A,B) && beAB<110){
+j.innerHTML='<div class="judge"><span class="big">'+A+'歳開始 と '+B+'歳開始 の分岐は '+fmtAge(beAB)+'</span><br>それより長く受け取るなら、月額の大きい方の累計が上回ります。ただし税・保険料等は含まない単純計算です。</div>';
+} else {
+j.innerHTML='<div class="judge red">この組み合わせでは、現実的な年齢の範囲で累計は逆転しません（月額の大きい方が累計でも上回り続けます）。</div>';
+}
+draw(base,A,B);
+}
+function draw(base,A,B){
+const c=$('chart'), ctx=c.getContext('2d');
+const W=c.width,H=c.height,padL=70,padB=36,padT=14,padR=10;
+ctx.clearRect(0,0,W,H);
+const maxAge=95, maxCum=cum(base,Math.max(A,B,65),maxAge*12)*1.05 || 1;
+const X=age=>padL+(age-60)/(maxAge-60)*(W-padL-padR);
+const Y=v=>H-padB-(v/maxCum)*(H-padT-padB);
+ctx.strokeStyle='#ccc'; ctx.fillStyle='#666'; ctx.font='12px sans-serif';
+for(let age=60;age<=95;age+=5){ctx.beginPath();ctx.moveTo(X(age),padT);ctx.lineTo(X(age),H-padB);ctx.stroke();ctx.fillText(age+'歳',X(age)-10,H-14);}
+for(let i=0;i<=4;i++){const v=maxCum*i/4;ctx.beginPath();ctx.moveTo(padL,Y(v));ctx.lineTo(W-padR,Y(v));ctx.stroke();ctx.fillText(Math.round(v/10000)+'万円',8,Y(v)+4);}
+const series=[[65,'#888',2],[A,'#0b5fa5',3],[B,'#c0392b',3]];
+series.forEach(([age,color,w])=>{
+ctx.strokeStyle=color; ctx.lineWidth=w; ctx.beginPath();
+for(let am=age*12;am<=maxAge*12;am+=6){const x=X(am/12), y=Y(cum(base,age,am)); if(am===age*12)ctx.moveTo(x,y); else ctx.lineTo(x,y);}
+ctx.stroke();
+ctx.fillStyle=color; ctx.fillText(age+'歳開始', X(Math.min(maxAge-6,age+8)), Y(cum(base,age,(Math.min(maxAge-6,age+8))*12))-8);
+});
+ctx.lineWidth=1;
+}
+['base','ageA','ageB'].forEach(id=>{$(id).addEventListener('input',render);$(id).addEventListener('change',render);});
+render();
+</script>
+</body>
+</html>
