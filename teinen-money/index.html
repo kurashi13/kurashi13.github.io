@@ -63,7 +63,7 @@ footer{font-size:14px;color:var(--muted);margin-top:20px;border-top:1px solid va
 <header>
 <div class="brand">定年・マネー判定所 ／ 判定所の道具箱（全員開放・登録なし）</div>
 <h1>年金 繰上げ／繰下げ 分岐計算</h1>
-<div class="ver">試作04 ｜ 制度バージョン：令和8年度時点の率で確認（2026-12-16）＋2027年の変更点・注意点（一次資料で最終照合済み） ｜ 入力値はこの端末の中だけで計算し、送信・保存しません</div>
+<div class="ver">試作05 ｜ 制度バージョン：令和8年度時点の率で確認（2026-12-16）＋2027年の変更点・注意点（一次資料で最終照合済み）＋手取り概算（全国標準ベースの目安） ｜ 入力値はこの端末の中だけで計算し、送信・保存しません</div>
 </header>
 
 <div class="steps">
@@ -131,6 +131,48 @@ footer{font-size:14px;color:var(--muted);margin-top:20px;border-top:1px solid va
 </div>
 
 <div class="card">
+<div class="big">手取り概算（年金から引かれる税金・保険料）</div>
+<p>上の「65歳で受け取る場合の年金額（月額）」を、実際に受け取る月額として計算します。繰上げ・繰下げ後の月額で見たいときは、その月額を上に入れてください。配偶者の年金額を入れると、夫婦世帯として計算します（保険料は1人世帯と夫婦世帯で変わります）。</p>
+<div class="row">
+<div>
+<label for="spouse">配偶者の年金額（月額・円）※任意</label>
+<input type="number" id="spouse" value="" placeholder="なし（1人世帯）" min="0" step="1000">
+<div class="note">配偶者がいない場合や、配偶者の年金を入れない場合は空欄のままにしてください。</div>
+</div>
+<div>
+<label for="ageBand">年齢区分（保険の種類が変わります）</label>
+<select id="ageBand">
+<option value="65" selected>65〜74歳（医療は国民健康保険）</option>
+<option value="75">75歳以上（医療は後期高齢者医療）</option>
+</select>
+<div class="note">夫婦とも同じ年齢区分として計算します。介護保険料は65歳以上のお一人ずつにかかります。</div>
+</div>
+</div>
+<div class="judge" style="margin-top:14px"><span class="big">世帯の手取り月額は 約 <span id="netMonthly">―</span></span><br><span id="netSummary">―</span></div>
+<table style="margin-top:14px">
+<thead><tr><th>項目（年額）</th><th>本人</th><th>配偶者</th><th>世帯合計</th></tr></thead>
+<tbody id="netBody"></tbody>
+</table>
+<p class="note" style="font-size:16px;color:var(--ink)"><strong>これは全国標準ベースの概算です。実際の金額は、お住まいの自治体と所得段階で変わります。</strong>介護保険料・国民健康保険料は自治体ごとに料率・基準額が違い、後期高齢者医療保険料は都道府県（広域連合）ごとに違います。実際の額は市区町村から届く通知書で確認してください。また、保険料や住民税は前年の所得で決まるため、受け取り始めた年と翌年以降で金額が変わります。</p>
+</div>
+
+<div class="card">
+<div class="big">手取り概算の前提（全国標準ベース）</div>
+<table>
+<thead><tr><th>項目</th><th>この概算の前提</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left">年金の所得</td><td style="text-align:left">公的年金等控除（65歳以上・年金収入330万円以下は110万円）を引いた残りを雑所得として計算（国税庁 No.1600「公的年金等の課税関係」）</td></tr>
+<tr><td style="text-align:left">介護保険料</td><td style="text-align:left">基準額は全国平均の月6,225円（令和6〜8年度・厚生労働省公表）。所得段階は国の標準13段階の乗率（0.285〜2.4）で判定。年金収入等82.65万円が第1・第2・第4・第5段階の境目</td></tr>
+<tr><td style="text-align:left">国民健康保険料（65〜74歳）</td><td style="text-align:left">モデル自治体の目安：所得割率10.0%（医療・後期高齢者支援・介護の合計の目安）、均等割55,000円／人・年、平等割35,000円／世帯・年、限度額109万円（令和7年度の政令限度額の合計）。所得に応じた7割・5割・2割の軽減を反映</td></tr>
+<tr><td style="text-align:left">後期高齢者医療保険料（75歳以上）</td><td style="text-align:left">令和6・7年度の全国平均水準：均等割47,300円・所得割率9.67%・限度額80万円。所得割は「所得−基礎控除43万円」にかかり、均等割には所得に応じた7割・5割・2割の軽減を反映</td></tr>
+<tr><td style="text-align:left">所得税</td><td style="text-align:left">基礎控除104万円（令和8年分・合計所得489万円以下の場合。国税庁「源泉所得税の改正のあらまし」）、社会保険料控除、配偶者控除38万円（配偶者の所得が48万円以下のとき）、税率5%〜45%の累進、復興特別所得税2.1%</td></tr>
+<tr><td style="text-align:left">住民税</td><td style="text-align:left">基礎控除43万円、配偶者控除33万円、所得割10%、均等割5,000円（森林環境税1,000円を含む）。合計所得が非課税の目安（1人世帯45万円以下など）以下なら0円</td></tr>
+</tbody>
+</table>
+<p class="note" style="font-size:16px;color:var(--ink)">前提を単純化している点：収入は公的年金だけとし、年金以外の所得・医療費控除・生命保険料控除などは入れていません。国民健康保険料の税の控除は世帯主（ここでは本人）に付けています。住民税の課税・非課税や介護保険料の所得段階は概算で判定しています。</p>
+</div>
+
+<div class="card">
 <div class="big">2027年の変更点・注意点</div>
 <table>
 <thead><tr><th>時期</th><th>変更点・注意点</th><th>状態</th></tr></thead>
@@ -147,14 +189,13 @@ footer{font-size:14px;color:var(--muted);margin-top:20px;border-top:1px solid va
 <div class="card">
 <div class="big">この計算に入っていないもの（重要）</div>
 <div class="chips">
-<span class="chip"><span class="bang">!</span>税金（所得税・住民税）</span>
-<span class="chip"><span class="bang">!</span>国民健康保険料・介護保険料</span>
 <span class="chip"><span class="bang">!</span>加給年金</span>
 <span class="chip"><span class="bang">!</span>在職老齢年金の支給停止</span>
 <span class="chip"><span class="bang">!</span>遺族年金への影響</span>
 </div>
 <p class="note" style="font-size:16px;color:var(--ink)">
-これは単純計算です。実際の損得は上の項目で動きます。「分岐年齢＝正解」ではありません。判定の仕方と注意点は解説動画で扱います。
+上の分岐計算は単純計算です。実際の損得は上の項目で動きます。「分岐年齢＝正解」ではありません。判定の仕方と注意点は解説動画で扱います。<br>
+税金（所得税・住民税）と保険料（介護保険料・国民健康保険料／後期高齢者医療保険料）は、上の「手取り概算」で全国標準ベースの目安を別途計算しています（分岐計算そのものには含めていません）。
 </p>
 </div>
 
@@ -174,7 +215,8 @@ footer{font-size:14px;color:var(--muted);margin-top:20px;border-top:1px solid va
 <footer>
 出典：日本年金機構「年金の繰上げ受給」「年金の繰下げ受給」（減額率 1か月あたり0.4%＝昭和37年4月2日以降生まれ／増額率 1か月あたり0.7%）。
 率・式は一次資料で確認済みの範囲だけを使っています（確認リスト方式）。制度が変わったら前提を更新し、訂正は公開台帳に残します。<br>
-試作04（2026-12-16、競合調査を踏まえ図解を追加：使い方3ステップ／開始年齢の地図／グラフの分岐コールアウト／月額の大きさ比べ／注意項目のチップ化。試作03で2027年の変更点を一次資料で最終照合し精度修正済み）｜ 定年・マネー判定所<br>
+試作05（2026-12-16、手取り概算を追加：配偶者の年金額の入力、65〜74歳／75歳以上の年齢区分、介護保険料・医療保険料・所得税・住民税の概算と手取り月額。試作04で競合調査を踏まえ図解を追加、試作03で2027年の変更点を一次資料で最終照合し精度修正済み）｜ 定年・マネー判定所<br>
+手取り概算の出典：厚生労働省「第9期介護保険事業計画期間における介護保険の第1号保険料について」（基準額の全国平均 月6,225円・令和6〜8年度）、後期高齢者医療の令和6・7年度の全国平均水準（均等割47,300円・所得割率9.67%・限度額80万円）、国税庁 No.1600「公的年金等の課税関係」・国税庁「源泉所得税の改正のあらまし（令和8年4月）」（所得税の基礎控除）。国民健康保険料は自治体差が大きいため、政令の限度額・軽減の考え方に基づくモデル自治体の目安です。<br>
 2027年の変更点の出典（一次資料で最終照合済み・2026-12-16）：厚生労働省「私的年金制度改正の概要」、厚生労働省「厚生年金等の標準報酬月額の上限の段階的引上げについて」、厚生労働省「社会保険適用拡大特設サイト」・日本年金機構の案内。令和9年度の年金額等は2027年1月下旬公表見通しのため「公表待ち」と明記し、確定値としては書いていません。
 </footer>
 </div>
@@ -283,8 +325,131 @@ ctx.font='12px sans-serif';
 }
 ctx.lineWidth=1;
 }
+// ===== 手取り概算（全国標準ベースの目安） =====
+function pensionDeduction(p){ // 公的年金等控除（65歳以上・年金以外の所得1,000万円以下）
+if(p<=3300000) return 1100000;
+if(p<=4100000) return p*0.25+275000;
+if(p<=7700000) return p*0.15+685000;
+if(p<=10000000) return p*0.05+1455000;
+return 1955000;
+}
+function floor100(v){return Math.floor(v/100)*100}
+function floor1000(v){return Math.floor(v/1000)*1000}
+function incomeTaxRate(t){ // 所得税の速算（課税所得→税額、復興特別所得税は含まない）
+if(t<=0) return 0;
+const b=[[1950000,0.05,0],[3300000,0.10,97500],[6950000,0.20,427500],[9000000,0.23,636000],[18000000,0.33,1536000],[40000000,0.40,2796000],[Infinity,0.45,4796000]];
+for(const [lim,r,d] of b){ if(t<=lim) return t*r-d; }
+return 0;
+}
+function basicDeductionIT(totalInc){ // 所得税の基礎控除（令和8年分）
+if(totalInc<=4890000) return 1040000;
+if(totalInc<=6550000) return 670000;
+if(totalInc<=23500000) return 620000;
+if(totalInc<=24000000) return 480000;
+if(totalInc<=24500000) return 320000;
+if(totalInc<=25000000) return 160000;
+return 0;
+}
+const KAIGO_BASE=6225*12; // 介護保険料の基準額（全国平均・年額）
+function kaigoPremium(z, pensionAnnual, selfTaxable, householdTaxable){
+let mult;
+if(!selfTaxable){
+if(!householdTaxable){
+mult = pensionAnnual<=826500?0.285 : pensionAnnual<=1200000?0.485 : 0.685;
+}else{
+mult = pensionAnnual<=826500?0.9 : 1.0;
+}
+}else{
+mult = z<1200000?1.2 : z<2100000?1.3 : z<3200000?1.5 : z<4200000?1.7 : z<5200000?1.9 : z<6200000?2.1 : z<7200000?2.3 : 2.4;
+}
+return Math.round(KAIGO_BASE*mult);
+}
+function reductionRate(judge所得, n, base){ // 保険料の軽減（7割・5割・2割）の判定
+if(judge所得<=430000) return 0.7;
+if(judge所得<=430000+305000*n) return 0.5;
+if(judge所得<=430000+560000*n) return 0.2;
+return 0;
+}
+function calcNet(){
+const selfM=Math.max(0,Number($('base').value)||0);
+const hasSpouse=$('spouse').value!==''&&(Number($('spouse').value)||0)>0;
+const spouseM=hasSpouse?Math.max(0,Number($('spouse').value)||0):0;
+const band=$('ageBand').value;
+const persons=[{m:selfM}];
+if(hasSpouse) persons.push({m:spouseM});
+persons.forEach(p=>{ p.annual=p.m*12; p.z=Math.max(0,p.annual-pensionDeduction(p.annual)); });
+// 住民税の非課税の目安（概算判定）：1人世帯45万円、配偶者がいる世帯は1人あたり101万円相当
+const nonTaxLimit=hasSpouse?1010000:450000;
+persons.forEach(p=>{ p.taxable=p.z>nonTaxLimit; });
+const householdTaxable=persons.some(p=>p.taxable);
+// 介護保険料（1人ずつ）
+persons.forEach(p=>{ p.kaigo=kaigoPremium(p.z,p.annual,p.taxable,householdTaxable); });
+// 医療保険料
+if(band==='65'){
+const n=persons.length;
+const judge=persons.reduce((s,p)=>s+p.z,0)-150000*n; // 軽減判定（65歳以上の年金受給者は1人15万円の特別控除）
+const red=reductionRate(judge,n);
+const shotokuBase=persons.reduce((s,p)=>s+Math.max(0,p.z-430000),0);
+let total=shotokuBase*0.10 + (55000*n+35000)*(1-red);
+total=Math.min(total,1090000);
+persons[0].medical=total; // 世帯単位（本人に計上）
+if(hasSpouse) persons[1].medical=0;
+}else{
+const n=persons.length;
+const judge=persons.reduce((s,p)=>s+Math.max(0,p.z-430000),0);
+const red=reductionRate(judge,n);
+persons.forEach(p=>{
+const shotoku=Math.max(0,p.z-430000)*0.0967;
+const kinto=47300*(1-red);
+p.medical=floor100(Math.min(shotoku+kinto,800000));
+});
+}
+// 税金（1人ずつ。配偶者控除は所得の高い方に付ける）
+const earnerIdx=persons.length===2 && persons[1].z>persons[0].z?1:0;
+persons.forEach((p,i)=>{
+p.shaho=p.kaigo+p.medical;
+const spouseCtrlIT=(persons.length===2 && i===earnerIdx && persons[1-earnerIdx].z<=480000)?380000:0;
+const spouseCtrlRT=(persons.length===2 && i===earnerIdx && persons[1-earnerIdx].z<=480000)?330000:0;
+const tIT=floor1000(p.z-p.shaho-basicDeductionIT(p.z)-spouseCtrlIT);
+p.itax=p.taxable||tIT>0?floor100(incomeTaxRate(tIT)*1.021):0;
+if(!p.taxable){ p.rtax=0; }
+else{
+const tRT=floor1000(p.z-p.shaho-430000-spouseCtrlRT);
+p.rtax=(tRT>0?Math.floor(tRT*0.10):0)+5000;
+}
+p.deduct=p.kaigo+p.medical+p.itax+p.rtax;
+p.net=p.annual-p.deduct;
+});
+return persons;
+}
+function renderNet(){
+const persons=calcNet();
+const hasSpouse=persons.length===2;
+const rows=[
+['年金（年額）',p=>fmtYen(p.annual)],
+['介護保険料',p=>fmtYen(p.kaigo)],
+['医療保険料'+( $('ageBand').value==='65'?'（国民健康保険・世帯分は本人に計上）':'（後期高齢者医療）'),p=>fmtYen(p.medical)],
+['所得税',p=>fmtYen(p.itax)],
+['住民税',p=>fmtYen(p.rtax)],
+['引かれる合計',p=>fmtYen(p.deduct)],
+['手取り（年額）',p=>fmtYen(p.net)]
+];
+$('netBody').innerHTML=rows.map(([label,f],ri)=>{
+const cells=persons.map(f);
+const total=persons.reduce((s,p)=>s+[p.annual,p.kaigo,p.medical,p.itax,p.rtax,p.deduct,p.net][ri],0);
+const style=(ri===0||ri===5||ri===6)?' style="font-weight:700"':'';
+return '<tr'+style+'><td>'+label+'</td><td>'+cells[0]+'</td><td>'+(hasSpouse?cells[1]:'―')+'</td><td>'+fmtYen(total)+'</td></tr>';
+}).join('');
+const grossM=persons.reduce((s,p)=>s+p.m,0);
+const deductY=persons.reduce((s,p)=>s+p.deduct,0);
+const netM=grossM-deductY/12;
+$('netMonthly').textContent=fmtYen(netM);
+$('netSummary').textContent='年金 月'+fmtYen(grossM).replace('円','')+'円から、税金・保険料が月に約'+fmtYen(deductY/12)+'差し引かれる計算です（年額 '+fmtYen(deductY)+'）。内訳は下の表のとおりです。';
+}
 ['base','ageA','ageB'].forEach(id=>{$(id).addEventListener('input',render);$(id).addEventListener('change',render);});
+['base','spouse','ageBand'].forEach(id=>{$(id).addEventListener('input',renderNet);$(id).addEventListener('change',renderNet);});
 render();
+renderNet();
 </script>
 </body>
 </html>
