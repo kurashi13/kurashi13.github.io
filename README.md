@@ -5,5 +5,6 @@
 
 - トップ: https://kurashi13.github.io/
 - 年金 繰上げ／繰下げ 分岐計算: https://kurashi13.github.io/teinen-money/
+- iDeCo新上限チェック: https://kurashi13.github.io/teinen-money/ideco/
 
-計算の出典と前提条件は各ツールの画面内に明記しています。これは試作版です。
+計算の出典と前提条件は各ツールの画面内に明記しています。

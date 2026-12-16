@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iDeCo新上限チェック｜定年・マネー判定所</title>
+<style>
+:root{--ink:#1a1a1a;--muted:#666;--line:#ddd;--accent:#0b5fa5;--accent2:#c0392b;--bg:#f7f5f0;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;font-size:18px}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+header{border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:6px}
+.brand{font-size:15px;color:var(--muted);letter-spacing:.08em}
+h1{font-size:28px;margin:4px 0 2px;line-height:1.4}
+.ver{font-size:14px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin:14px 0}
+.card.deadline{border:2px solid var(--accent2);background:#fff8f6}
+label{font-weight:700;display:block;margin-bottom:6px;font-size:17px}
+input[type=number]{width:100%;font-size:22px;padding:12px;border:1px solid #bbb;border-radius:8px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row>div{flex:1;min-width:200px}
+select{width:100%;font-size:19px;padding:12px;border:1px solid #bbb;border-radius:8px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{background:#f0ede6}
+tr.hl td{background:#eef5fb;font-weight:700}
+.big{font-size:23px;font-weight:700}
+.note{font-size:15px;color:var(--muted)}
+.judge{border-left:5px solid var(--accent);background:#eef5fb;padding:14px 16px;border-radius:6px}
+.judge.red{border-left-color:var(--accent2);background:#fdf0ee}
+.warn{color:var(--accent2);font-weight:700;font-size:16px;margin-top:8px}
+footer{font-size:14px;color:var(--muted);margin-top:20px;border-top:1px solid var(--line);padding-top:10px}
+.steps{display:flex;align-items:stretch;gap:8px;margin:14px 0 4px;flex-wrap:wrap}
+.step{flex:1;min-width:150px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px}
+.step b{display:block;font-size:18px;margin-bottom:2px}
+.step .n{display:inline-block;background:var(--accent);color:#fff;border-radius:50%;width:26px;height:26px;line-height:26px;text-align:center;font-weight:700;margin-right:6px}
+.arrow{align-self:center;font-size:20px;color:var(--muted)}
+.bar-row{display:flex;align-items:center;gap:10px;margin:8px 0}
+.bar-row .bl{width:110px;font-weight:700;text-align:right;font-size:16px}
+.bar-row .bt{flex:1;background:#eee;border-radius:6px;height:30px;position:relative}
+.bar-row .bf{height:30px;border-radius:6px;background:#0b5fa5}
+.bar-row .bf.now{background:#888}
+.bar-row .bf.want{background:#2e7d32}
+.bar-row .bv{width:150px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.chip{background:#fdf0ee;border:1px solid #e0a49d;border-radius:999px;padding:8px 14px;font-size:16px;font-weight:700}
+.chip .bang{display:inline-block;background:#c0392b;color:#fff;border-radius:50%;width:22px;height:22px;line-height:22px;text-align:center;margin-right:6px;font-weight:700}
+.checkline{font-size:17px;margin-top:10px}
+.checkline input{width:22px;height:22px;vertical-align:middle;margin-right:8px}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand">定年・マネー判定所 ／ 判定所の道具箱（全員開放・登録なし）</div>
+<h1>iDeCo新上限チェック</h1>
+<div class="ver">初版（2026-12-16）｜ 2026年12月1日施行の拠出限度額の引き上げに対応 ｜ 入力値はこの端末の中だけで計算し、送信・保存しません</div>
+</header>
+
+<div class="steps">
+<div class="step"><span class="n">1</span><b>区分を選ぶ</b>自分の加入区分を選ぶ</div>
+<div class="arrow">→</div>
+<div class="step"><span class="n">2</span><b>掛金を入れる</b>今の掛金と、増やしたい額を入れる</div>
+<div class="arrow">→</div>
+<div class="step"><span class="n">3</span><b>新上限を見る</b>自分の区分の上限と、増やせる額が判定です</div>
+</div>
+
+<!-- ▼▼▼ 締切表示（DEADLINE BANNER）▼▼▼
+     2026年12月24日を過ぎたら、このブロックの文面（deadlineTitle／deadlineText）を差し替えてください。
+     差し替え後の文面案と手順は app-prototype/README-ideco.md にあります。
+     なお末尾のスクリプトでも、12月25日以降は自動で「締切終了後」の文面に切り替わります。 -->
+<div class="card deadline">
+<div class="big" id="deadlineTitle">締切の案内：e-iDeCoは12月24日まで</div>
+<p id="deadlineText" style="margin:8px 0">2027年1月26日の引落し（2026年12月分）から新しい金額にしたい人は、e-iDeCo（オンライン手続き）で<strong>2026年12月24日（木）まで</strong>に手続きしてください。他の手続きと重なると、12月分に間に合わない場合があります。書面の締切は運営管理機関ごとに異なります。</p>
+<div class="steps">
+<div class="step"><b>2026年12月1日</b>改正が施行</div>
+<div class="arrow">→</div>
+<div class="step"><b>12月24日</b>e-iDeCoの締切</div>
+<div class="arrow">→</div>
+<div class="step"><b>2027年1月26日</b>新しい金額で引落し</div>
+</div>
+</div>
+<!-- ▲▲▲ 締切表示ここまで ▲▲▲ -->
+
+<div class="card">
+<label for="cat">加入区分</label>
+<select id="cat">
+<option value="dai2_none">第2号・企業年金なし（会社員など）</option>
+<option value="dai2_dc">第2号・企業型DCのみ</option>
+<option value="dai2_db">第2号・DB等の企業年金あり（企業型DC併用を含む）</option>
+<option value="koumuin">公務員（国家・地方公務員共済）</option>
+<option value="shigaku">私学共済（私立学校教職員共済）</option>
+<option value="dai1">第1号（自営業など）</option>
+<option value="ninni">任意加入（第1号と同じ枠）</option>
+<option value="dai3">第3号（専業主婦・夫など）</option>
+<option value="dai5_none">第5号加入者（60歳以上70歳未満・企業年金等なし）</option>
+<option value="dai5_ari">第5号加入者（60歳以上70歳未満・企業年金等あり）</option>
+</select>
+
+<div id="fldDc" style="display:none;margin-top:14px">
+<label for="dcAmt">企業型DCの事業主掛金（月額・円）</label>
+<input type="number" id="dcAmt" value="20000" min="0" step="1000">
+<div class="note">勤務先が企業型DCに出している掛金です。分からない場合は勤務先・運営管理機関の案内で確認してください（初期値はモデルケースの例です）。</div>
+</div>
+
+<div id="fldTa" style="display:none;margin-top:14px">
+<label for="taAmt">他制度掛金相当額（月額・円）</label>
+<input type="number" id="taAmt" value="0" min="0" step="1000">
+<div class="note">DB（確定給付企業年金）など、企業型DC以外の制度の掛金相当額です。公務員は告示額8,000円、私学共済は7,000円が初期値として入ります。</div>
+</div>
+
+<div id="fldFund" style="display:none;margin-top:14px">
+<label for="fundAmt">国民年金基金の掛金（月額・円）</label>
+<input type="number" id="fundAmt" value="30000" min="0" step="1000">
+<div class="note">国民年金基金に入っていない場合は0にしてください（初期値はモデルケースの例です）。</div>
+<div class="checkline"><label style="font-weight:400;display:inline"><input type="checkbox" id="fuka">国民年金の付加保険料（月400円）を払っている</label></div>
+</div>
+
+<div class="row" style="margin-top:14px">
+<div>
+<label for="cur">現在のiDeCo掛金（月額・円）</label>
+<input type="number" id="cur" value="23000" min="0" step="1000">
+</div>
+<div>
+<label for="des">増額後にしたい掛金（月額・円）</label>
+<input type="number" id="des" value="62000" min="0" step="1000">
+<div class="note">掛金は月5,000円から、1,000円単位で設定できます。</div>
+</div>
+</div>
+
+<div style="margin-top:14px">
+<label for="tax">所得税率（税の軽減の目安計算用）</label>
+<select id="tax">
+<option value="0.05">5％</option>
+<option value="0.10" selected>10％</option>
+<option value="0.20">20％</option>
+<option value="0.23">23％</option>
+<option value="0.33">33％</option>
+</select>
+<div class="note">課税所得に応じた所得税率を選んでください。住民税は一律10％として計算します。</div>
+</div>
+</div>
+
+<div class="card">
+<div class="big">判定</div>
+<div id="judge" style="margin-top:10px"></div>
+<div id="warn"></div>
+</div>
+
+<div class="card">
+<div class="big">掛金の大きさ比べ（月額）</div>
+<div id="bars"></div>
+<div class="note">棒の長さが月額の大きさです。灰色＝今の掛金、緑＝増額後にしたい掛金（上限で止めた額）、青＝あなたの区分の新しい上限です。</div>
+</div>
+
+<div class="card">
+<div class="big">区分別の新しい上限（2026年12月分から）</div>
+<table>
+<thead><tr><th>区分</th><th>改正前の上限</th><th>新しい上限</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left">第2号・企業年金なし</td><td>23,000円</td><td><strong>62,000円</strong></td></tr>
+<tr><td style="text-align:left">第2号・企業年金あり</td><td>合計55,000円（iDeCoは20,000円まで）</td><td><strong>合計62,000円</strong>（残りがiDeCoの枠）</td></tr>
+<tr><td style="text-align:left">公務員</td><td>―</td><td><strong>54,000円</strong>（62,000円−8,000円）</td></tr>
+<tr><td style="text-align:left">私学共済</td><td>―</td><td><strong>55,000円</strong>（62,000円−7,000円）</td></tr>
+<tr><td style="text-align:left">第1号・任意加入</td><td>合計68,000円（基金・付加保険料と合わせて）</td><td><strong>合計75,000円</strong>（同左）</td></tr>
+<tr><td style="text-align:left">第3号</td><td>23,000円</td><td><strong>23,000円</strong>（変更なし）</td></tr>
+<tr><td style="text-align:left">第5号加入者（新設）</td><td>―（2026年12月1日新設）</td><td><strong>62,000円</strong>（企業年金等がある場合はその額を控除）</td></tr>
+</tbody>
+</table>
+<p class="note" style="font-size:16px;color:var(--ink)">公務員・私学共済の「改正前」は、区分・加入時期で扱いが異なるため、この表では数値を置いていません。新上限のみを判定に使ってください。</p>
+</div>
+
+<div class="card">
+<div class="big">注意点（重要）</div>
+<div class="chips">
+<span class="chip"><span class="bang">!</span>掛金の変更は原則 年1回まで</span>
+<span class="chip"><span class="bang">!</span>掛金は月5,000円から・1,000円単位</span>
+<span class="chip"><span class="bang">!</span>60歳まで引き出せない</span>
+</div>
+<p class="note" style="font-size:16px;color:var(--ink)">
+これは目安の計算です。実際の上限額は、勤務先の制度と加入先の運営管理機関の案内で確定します。税の軽減の目安には、復興特別所得税・各種控除の影響を含みません。<br>
+掛金額の変更は原則として年1回までです。ただし経過措置として、2027年11月30日までの受付で「改正前の上限を超える額への初めての増額」は、その年1回の回数に数えません。<br>
+国民年金基金連合会に払う手数料は、2027年1月26日引落分から105円→120円に変わります。<br>
+「枠が広がった＝上限いっぱい入れるのが正解」ではありません。生活費と、60歳まで引き出せないことを含めて決める話です。判定の仕方と注意点は解説動画で扱います。
+</p>
+</div>
+
+<footer>
+出典：厚生労働省「iDeCoの概要」（<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/nenkin/kyoshutsu/ideco.html">mhlw.go.jp</a>）、厚生労働省リーフレット「令和8年12月から iDeCoがパワーアップします!」、国民年金基金連合会「お手続きのご案内」（e-iDeCoの受付期間・締切）。<br>
+数字は一次資料で確認済みの範囲だけを使っています（確認日：2026年12月16日、確認リスト teinen-002 と対応）。制度が変わったら前提を更新し、訂正は公開台帳に残します。<br>
+初版（2026-12-16）｜ 定年・マネー判定所<br>
+<a href="../../">判定所の道具箱トップへ</a> ｜ <a href="../">年金 繰上げ／繰下げ 分岐計算</a>
+</footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+function fmtYen(v){return Math.round(v).toLocaleString('ja-JP')+'円'}
+// === PURE LOGIC START ===
+function floor1000(v){return Math.floor(v/1000)*1000}
+function capFor(cat,dc,ta,fund,fuka){
+let cap, old=null;
+switch(cat){
+case 'dai2_none': cap=62000; old=23000; break;
+case 'dai2_dc': cap=floor1000(62000-dc); old=Math.min(20000,55000-dc); break;
+case 'dai2_db': cap=floor1000(62000-dc-ta); old=Math.min(20000,55000-dc-ta); break;
+case 'koumuin': cap=floor1000(62000-ta); break;
+case 'shigaku': cap=floor1000(62000-ta); break;
+case 'dai1': case 'ninni': cap=75000-fund-fuka; old=68000-fund-fuka; break;
+case 'dai3': cap=23000; old=23000; break;
+case 'dai5_none': cap=62000; break;
+case 'dai5_ari': cap=floor1000(62000-dc-ta); break;
+default: cap=0;
+}
+if(cap<0)cap=0; if(old!==null&&old<0)old=0;
+return {cap:cap, old:old};
+}
+// === PURE LOGIC END ===
+const FIELDS={
+dai2_none:{dc:false,ta:false,fund:false},
+dai2_dc:{dc:true,ta:false,fund:false},
+dai2_db:{dc:true,ta:true,fund:false},
+koumuin:{dc:false,ta:true,fund:false,taDef:8000},
+shigaku:{dc:false,ta:true,fund:false,taDef:7000},
+dai1:{dc:false,ta:false,fund:true},
+ninni:{dc:false,ta:false,fund:true},
+dai3:{dc:false,ta:false,fund:false},
+dai5_none:{dc:false,ta:false,fund:false},
+dai5_ari:{dc:true,ta:true,fund:false}
+};
+const TOTAL_CATS=['dai2_dc','dai2_db','koumuin','shigaku','dai5_ari'];
+function render(){
+const cat=$('cat').value;
+const f=FIELDS[cat];
+$('fldDc').style.display=f.dc?'block':'none';
+$('fldTa').style.display=f.ta?'block':'none';
+$('fldFund').style.display=f.fund?'block':'none';
+const dc=f.dc?Math.max(0,Number($('dcAmt').value)||0):0;
+const ta=f.ta?Math.max(0,Number($('taAmt').value)||0):0;
+const fund=f.fund?Math.max(0,Number($('fundAmt').value)||0):0;
+const fuka=(f.fund&&$('fuka').checked)?400:0;
+const r=capFor(cat,dc,ta,fund,fuka);
+const cap=r.cap, old=r.old;
+const cur=Math.max(0,Number($('cur').value)||0);
+let des=Number($('des').value)||0;
+if(des<=0) des=cap;
+const desEff=Math.min(des,cap);
+const room=cap-cur;
+const inc=Math.max(0,desEff-cur);
+const taxRate=Number($('tax').value);
+const annual=desEff*12;
+const saving=Math.round(inc*12*(taxRate+0.10));
+// formula line
+let formula='';
+if(cat==='dai2_none') formula='企業年金がない第2号の上限は、月62,000円です。';
+if(cat==='dai2_dc') formula='62,000円 − 企業型DCの事業主掛金 '+fmtYen(dc)+' ＝ '+fmtYen(62000-dc)+'（千円未満は切り捨て）';
+if(cat==='dai2_db') formula='62,000円 −（企業型DCの事業主掛金 '+fmtYen(dc)+' ＋ 他制度掛金相当額 '+fmtYen(ta)+'）＝ '+fmtYen(62000-dc-ta)+'（千円未満は切り捨て）';
+if(cat==='koumuin') formula='62,000円 − 他制度掛金相当額 '+fmtYen(ta)+'（告示額）＝ '+fmtYen(62000-ta);
+if(cat==='shigaku') formula='62,000円 − 他制度掛金相当額 '+fmtYen(ta)+'（告示額）＝ '+fmtYen(62000-ta);
+if(cat==='dai1'||cat==='ninni') formula='合計の上限75,000円 −（国民年金基金の掛金 '+fmtYen(fund)+(fuka?' ＋ 付加保険料 400円':'')+'）';
+if(cat==='dai3') formula='第3号は今回の引き上げの対象外で、上限は月23,000円のままです。';
+if(cat==='dai5_none') formula='第5号加入者は2026年12月1日に新設された区分です。上限は月62,000円です。';
+if(cat==='dai5_ari') formula='62,000円 −（企業型DCの事業主掛金 '+fmtYen(dc)+' ＋ 他制度掛金相当額 '+fmtYen(ta)+'）＝ '+fmtYen(62000-dc-ta)+'（千円未満は切り捨て）';
+// judge
+let html='';
+if(cur>cap){
+html='<div class="judge red"><span class="big">現在の掛金が、新しい上限を超えています</span><br>あなたの区分の新しい上限は月 '+fmtYen(cap)+' です（'+formula+'）。現在の掛金 '+fmtYen(cur)+' のままでは上限を超えるため、加入先の運営管理機関の案内で確認してください。</div>';
+} else {
+html='<div class="judge"><span class="big">あなたの新しい上限は 月 '+fmtYen(cap)+'</span><br>'
++formula+'<br>'
++(old!==null?'改正前の上限は月 '+fmtYen(old)+' でした。<br>':'')
++'今の掛金（月 '+fmtYen(cur)+'）から、あと月 <strong>'+fmtYen(room)+'</strong> まで増やせます。<br>'
++'増額後にしたい掛金（月 '+fmtYen(desEff)+'）にすると、年間の掛金は '+fmtYen(annual)+'。'
++(inc>0?'増額分（月 '+fmtYen(inc)+'・年 '+fmtYen(inc*12)+'）に対する税の軽減の目安は、年 約 '+fmtYen(saving)+' です（所得税率'+Math.round(taxRate*100)+'％＋住民税10％で計算した目安）。':'増額分がないため、税の軽減の目安は0円です。')
++'</div>';
+}
+if(TOTAL_CATS.includes(cat)){
+html+='<div class="judge red" style="margin-top:10px"><strong>注意：62,000円は、iDeCo単独の枠ではありません。</strong>企業年金（事業主掛金・他制度掛金相当額）と合わせた<strong>合計の上限</strong>です。iDeCoに使えるのは、その残りの月 '+fmtYen(cap)+' までです。</div>';
+}
+$('judge').innerHTML=html;
+// warnings
+const w=[];
+if(des>cap) w.push('増額後にしたい掛金が新しい上限を超えています。上限の額で計算しています。');
+if(des>0&&des<5000) w.push('掛金は月5,000円から設定できます。');
+if(des>0&&des%1000!==0) w.push('掛金は1,000円単位で設定します。端数は切り捨てて計算しています。');
+$('warn').innerHTML=w.map(x=>'<div class="warn">※ '+x+'</div>').join('');
+// bars
+const maxV=Math.max(cap,cur,desEff,1);
+const rows=[
+['今の掛金',cur,'bf now'],
+['増額後の掛金',desEff,'bf want'],
+['新しい上限',cap,'bf']
+];
+$('bars').innerHTML=rows.map(([label,v,cls])=>'<div class="bar-row"><div class="bl">'+label+'</div><div class="bt"><div class="'+cls+'" style="width:'+(v/maxV*100)+'%"></div></div><div class="bv">'+fmtYen(v)+'</div></div>').join('');
+}
+$('cat').addEventListener('change',()=>{
+const f=FIELDS[$('cat').value];
+if(f&&f.taDef) $('taAmt').value=f.taDef;
+render();
+});
+['dcAmt','taAmt','fundAmt','cur','des','tax'].forEach(id=>{$(id).addEventListener('input',render);$(id).addEventListener('change',render);});
+$('fuka').addEventListener('change',render);
+render();
+// 締切表示の自動差し替え（2026年12月25日以降）。手動で差し替える場合もこのブロックと上のHTMLコメントを参照。
+(function(){
+const now=new Date();
+const end=new Date(2026,11,24,23,59,59);
+if(now>end){
+$('deadlineTitle').textContent='締切の案内：e-iDeCoの12月24日締切は終了しました';
+$('deadlineText').innerHTML='e-iDeCoの12月24日の締切は<strong>終了しました</strong>。増額の手続き自体は引き続きできますが、新しい金額が反映されるのは遅れます。正確な時期は、加入先の運営管理機関で確認してください。書面の締切は運営管理機関ごとに異なります。';
+}
+})();
+</script>
+</body>
+</html>
