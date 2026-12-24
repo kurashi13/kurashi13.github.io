@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>介護保険の負担割合判定｜定年・マネー判定所</title>
+<style>
+:root{--ink:#1a1a1a;--muted:#666;--line:#ddd;--accent:#1b2a4a;--gold:#b9975b;--accent2:#c0392b;--bg:#f7f5f0;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;font-size:18px}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+header{border-bottom:3px solid var(--accent);padding-bottom:10px;margin-bottom:6px}
+.brand{font-size:15px;color:var(--muted);letter-spacing:.08em}
+h1{font-size:28px;margin:4px 0 2px;line-height:1.4}
+.ver{font-size:14px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin:14px 0}
+label{font-weight:700;display:block;margin-bottom:6px;font-size:17px}
+input[type=number]{width:100%;font-size:22px;padding:12px;border:1px solid #bbb;border-radius:8px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row>div{flex:1;min-width:200px}
+select{width:100%;font-size:19px;padding:12px;border:1px solid #bbb;border-radius:8px;background:#fff}
+.big{font-size:23px;font-weight:700}
+.note{font-size:15px;color:var(--muted)}
+.judge{border-left:5px solid var(--accent);background:#eef0f5;padding:14px 16px;border-radius:6px}
+.judge.red{border-left-color:var(--accent2);background:#fdf0ee}
+.judge.gold{border-left-color:var(--gold);background:#faf6ec}
+.warnbox{border:2px solid var(--accent2);background:#fdf0ee;border-radius:10px;padding:16px 20px;margin:14px 0}
+.warnbox b{color:var(--accent2)}
+footer{font-size:14px;color:var(--muted);margin-top:20px;border-top:1px solid var(--line);padding-top:10px}
+.steps{display:flex;align-items:stretch;gap:8px;margin:14px 0 4px;flex-wrap:wrap}
+.step{flex:1;min-width:150px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px}
+.step b{display:block;font-size:18px;margin-bottom:2px}
+.step .n{display:inline-block;background:var(--accent);color:#fff;border-radius:50%;width:26px;height:26px;line-height:26px;text-align:center;font-weight:700;margin-right:6px}
+.arrow{align-self:center;font-size:20px;color:var(--muted)}
+a{color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{background:#f0ede6}
+tr.hl td{background:#eef0f5;font-weight:700}
+details{margin-top:10px}
+summary{font-weight:700;cursor:pointer;font-size:17px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand">定年・マネー判定所 ／ 判定所の道具箱（全員開放・登録なし）</div>
+<h1>介護保険の負担割合判定</h1>
+<div class="ver">初版（2026-12-24）｜ 現行の判定は介護保険法施行令第22条の2、2027年8月からの判定は2026-12-23の閣僚折衝合意（政府決定）に基づきます ｜ 入力値はこの端末の中だけで計算し、送信・保存しません</div>
+</header>
+
+<p style="font-size:19px;margin:14px 0 4px">数字を入れたら、あなただけの結果が出ます。今の負担割合（1割・2割・3割）と、2027年8月から変わるかどうかを判定します。</p>
+
+<div class="steps">
+<div class="step"><span class="n">1</span><b>世帯の形を選ぶ</b>単身か、2人以上か</div>
+<div class="arrow">→</div>
+<div class="step"><span class="n">2</span><b>2つの金額を入れる</b>年金収入等と、本人の合計所得金額</div>
+<div class="arrow">→</div>
+<div class="step"><span class="n">3</span><b>判定を見る</b>現行と2027年8月からを比べます</div>
+</div>
+
+<div class="card">
+<div class="big">前提（必ず先にお読みください）</div>
+<p style="margin:8px 0">この判定は<strong>目安</strong>です。実際の割合は市区町村が判定し、毎年届く<strong>「介護保険負担割合証」</strong>で決まります。</p>
+<ul style="margin:8px 0;padding-left:22px">
+<li>2027年8月からの判定は、<strong>2027年度予算案の閣僚折衝合意（政府決定）に基づく判定です。施行には予算成立と関係法令・政省令が前提で、細部は今後正式に決まります</strong>。</li>
+<li>2027年8月から変わるのは、2割負担の下限だけです（単身280万円→240万円／2人以上346万円→320万円）。3割負担の条件と、本人の合計所得金額の条件は現行どおりです。</li>
+<li>新たに2割になる人には配慮措置があり、負担増は当分の間、月7,000円までに抑えられます。配慮措置がない場合の負担増は、最大で月22,200円です（厚生労働省の公表値）。</li>
+<li>金額はすべて「万円／年」で入れてください。小数も入れられます。</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="big">1. 世帯の形</div>
+<label for="household">世帯の形</label>
+<select id="household">
+<option value="single">単身（同じ世帯に65歳以上が本人のみ）</option>
+<option value="multi">2人以上（夫婦など、65歳以上が2人以上）</option>
+</select>
+<div class="note">判定に使う「年金収入＋その他の合計所得金額」の基準額は、世帯の65歳以上の人数で変わります。</div>
+</div>
+
+<div class="card">
+<div class="big">2. 金額を入れる</div>
+<div class="row">
+<div>
+<label for="pensionEtc">世帯の65歳以上の「年金収入＋その他の合計所得金額」（万円／年）</label>
+<input type="number" id="pensionEtc" value="270" min="0" step="1">
+<div class="note">世帯の65歳以上の人全員分の、年金収入とその他の合計所得金額を合わせた額です。市区町村から届く負担割合の判定資料や、課税資料で確認できます。</div>
+</div>
+<div>
+<label for="totalIncome">本人の「合計所得金額」（万円／年）</label>
+<input type="number" id="totalIncome" value="160" min="0" step="1">
+<div class="note">本人の合計所得金額です。住民税の決定通知書や課税証明書で確認できます。</div>
+</div>
+</div>
+<div class="row" style="margin-top:12px">
+<div>
+<label for="currentMonthly">いま1割負担の人の「現在の月の自己負担額」（円／任意）</label>
+<input type="number" id="currentMonthly" value="" placeholder="空欄でも判定は出ます" min="0" step="100">
+<div class="note">負担増の目安の計算にだけ使います。いま受けている介護サービスの、月の自己負担額（1割分）を入れてください。未入力でも負担割合の判定は出ます。</div>
+</div>
+<div></div>
+</div>
+</div>
+
+<div class="card">
+<div class="big">判定</div>
+<div class="judge" id="judgeBox"><span id="judgeText">―</span></div>
+<p id="judgeDetail" style="font-size:19px;margin:12px 0 0"></p>
+<div id="increaseBox"></div>
+</div>
+
+<div class="card">
+<div class="big">判定の比べ表</div>
+<table>
+<thead><tr><th></th><th>現行</th><th>2027年8月から</th></tr></thead>
+<tbody id="cmpBody"></tbody>
+</table>
+<p class="note">2027年8月から変わるのは2割負担の下限だけです。他の条件は現行どおりです。</p>
+</div>
+
+<div class="card">
+<div class="big">判定のしくみ（この道具の式）</div>
+<table>
+<tbody>
+<tr><td style="text-align:left">1割負担</td><td style="text-align:left">本人の合計所得金額が160万円未満の場合。または、下の2割・3割の条件に当てはまらない場合</td></tr>
+<tr><td style="text-align:left">3割負担</td><td style="text-align:left">本人の合計所得金額が220万円以上、かつ、年金収入等が単身340万円以上／2人以上463万円以上</td></tr>
+<tr><td style="text-align:left">2割負担（現行）</td><td style="text-align:left">本人の合計所得金額が160万円以上、かつ、年金収入等が単身280万円以上／2人以上346万円以上（3割の条件に当てはまる場合を除く）</td></tr>
+<tr><td style="text-align:left">2割負担（2027年8月から）</td><td style="text-align:left">2割の下限だけが単身240万円／2人以上320万円に下がります。他の条件は現行どおりです</td></tr>
+<tr><td style="text-align:left">配慮措置</td><td style="text-align:left">新たに2割になる人は、負担増が当分の間、月7,000円までに抑えられます。配慮措置がない場合の負担増は最大で月22,200円（厚生労働省の公表値）</td></tr>
+</tbody>
+</table>
+<p class="note" style="font-size:16px;color:var(--ink)">出典：介護保険法施行令第22条の2／2026-12-23 閣僚折衝合意（厚生労働省）。確認日：2026-12-24。</p>
+<p class="note" style="font-size:16px;color:var(--ink)">留保：2027年8月からの判定は、2027年度予算案の閣僚折衝合意（政府決定）に基づく判定です。施行には予算成立と関係法令・政省令が前提で、細部は今後正式に決まります。実際の割合は市区町村が判定し、毎年届く「介護保険負担割合証」で決まります。</p>
+</div>
+
+<div class="warnbox">
+<div class="big">確認のお願い</div>
+<p style="margin:8px 0">この判定は目安です。実際の負担割合は、毎年届く<b>「介護保険負担割合証」</b>で必ず確認してください。判定に使う金額の種類を取り違えると結果が変わります。不明な点は、お住まいの市区町村の介護保険担当窓口で確認してください。</p>
+</div>
+
+<div class="card">
+<p style="font-size:17px"><a href="https://www.youtube.com/@TeinenMoneyHanteisho?sub_confirmation=1"><strong>YouTube「定年・マネー判定所」をチャンネル登録</strong></a><br>制度が変わったら、この計算の前提を更新して動画でお知らせします。</p>
+<p class="note">この判定は目安です。実際の負担割合は市区町村が判定し、毎年届く「介護保険負担割合証」で決まります。取り上げてほしい題材は、動画のコメント欄で募集しています。</p>
+</div>
+
+<footer>
+定年・マネー判定所 ／ 判定所の道具箱： <a href="https://kurashi13.github.io/">kurashi13.github.io</a>（本拠地は くらし13 <a href="https://kurashi13.com">kurashi13.com</a>）
+</footer>
+</div>
+
+<script>
+// === LOGIC START ===
+// 介護保険の負担割合判定
+// pensionEtcMan: 世帯の65歳以上の「年金収入＋その他の合計所得金額」（万円/年）
+// totalIncomeMan: 本人の「合計所得金額」（万円/年）
+// isSingle: 単身=true / 2人以上=false
+// future: false=現行 / true=2027年8月から
+function judgeKaigoRate(pensionEtcMan, totalIncomeMan, isSingle, future) {
+  var pension = Math.max(0, pensionEtcMan || 0);
+  var total = Math.max(0, totalIncomeMan || 0);
+  if (total < 160) return 1;
+  var limit3 = isSingle ? 340 : 463;
+  if (total >= 220 && pension >= limit3) return 3;
+  var limit2 = future ? (isSingle ? 240 : 320) : (isSingle ? 280 : 346);
+  if (total >= 160 && pension >= limit2) return 2;
+  return 1;
+}
+function judgeKaigo(pensionEtcMan, totalIncomeMan, isSingle, currentMonthlyYen) {
+  var current = judgeKaigoRate(pensionEtcMan, totalIncomeMan, isSingle, false);
+  var future = judgeKaigoRate(pensionEtcMan, totalIncomeMan, isSingle, true);
+  var isNew2 = (current === 1 && future === 2);
+  var result = { current: current, future: future, isNew2: isNew2, increaseWith: null, increaseWithout: null, increaseWithAnnual: null, increaseWithoutAnnual: null };
+  if (isNew2 && currentMonthlyYen !== null && currentMonthlyYen !== undefined && currentMonthlyYen !== "" && !isNaN(currentMonthlyYen)) {
+    var monthly = Math.max(0, currentMonthlyYen);
+    result.increaseWith = Math.min(monthly, 7000);
+    result.increaseWithout = monthly;
+    result.increaseWithAnnual = result.increaseWith * 12;
+    result.increaseWithoutAnnual = result.increaseWithout * 12;
+  }
+  return result;
+}
+// === LOGIC END ===
+
+function yen(v) { return Math.round(v).toLocaleString("ja-JP") + "円"; }
+function num(id) { var v = parseFloat(document.getElementById(id).value); return isNaN(v) ? 0 : v; }
+function optNum(id) { var s = document.getElementById(id).value; if (s === "") return null; var v = parseFloat(s); return isNaN(v) ? null : v; }
+
+function render() {
+  var isSingle = document.getElementById("household").value === "single";
+  var r = judgeKaigo(num("pensionEtc"), num("totalIncome"), isSingle, optNum("currentMonthly"));
+  var box = document.getElementById("judgeBox");
+  var jt = document.getElementById("judgeText");
+  var jd = document.getElementById("judgeDetail");
+  var inc = document.getElementById("increaseBox");
+  if (r.isNew2) {
+    box.className = "judge red";
+    jt.textContent = "判定：現行は1割 → 2027年8月から2割（新たに2割になる対象です）";
+    jd.textContent = "現行の基準では1割負担ですが、2027年8月から2割負担の下限が下がるため、新たに2割になる対象です。新たに2割になる人には配慮措置があり、負担増は当分の間、月7,000円までに抑えられます。";
+  } else if (r.current === r.future) {
+    box.className = "judge";
+    jt.textContent = "判定：現行 " + r.current + "割 → 2027年8月からも " + r.future + "割（変更なし）";
+    jd.textContent = "2027年8月からの見直しでも、負担割合は変わりません。";
+  } else {
+    box.className = "judge gold";
+    jt.textContent = "判定：現行 " + r.current + "割 → 2027年8月から " + r.future + "割";
+    jd.textContent = "2027年8月から負担割合が変わる見込みです。実際の割合は「介護保険負担割合証」で確認してください。";
+  }
+  if (r.isNew2) {
+    if (r.increaseWith !== null) {
+      inc.innerHTML = '<div class="warnbox"><div class="big">負担増の目安（月額）</div>' +
+        '<p style="margin:8px 0">配慮措置あり：月 <b>' + yen(r.increaseWith) + '</b> の増（年換算 ' + yen(r.increaseWithAnnual) + '）<br>' +
+        '配慮措置がなければ：月 <b>' + yen(r.increaseWithout) + '</b> の増（年換算 ' + yen(r.increaseWithoutAnnual) + '）</p>' +
+        '<p class="note" style="font-size:16px;color:var(--ink)">配慮措置ありの額は min（現在の月の自己負担額, 7,000円）で計算しています。配慮措置がない場合の負担増は、現在の月の自己負担額と同額として計算しています（2割になると自己負担が2倍になるため、増える分は今の1割分と同額です）。厚生労働省の公表では、配慮措置がない場合の負担増は最大で月22,200円です。</p></div>';
+    } else {
+      inc.innerHTML = '<div class="warnbox"><div class="big">負担増の目安</div>' +
+        '<p style="margin:8px 0">「現在の月の自己負担額」を入れると、負担増の目安（配慮措置あり／措置がなければ）が出ます。配慮措置では、負担増は当分の間、月 <b>7,000円</b> までに抑えられます。配慮措置がない場合の負担増は最大で月22,200円です（厚生労働省の公表値）。</p></div>';
+    }
+  } else {
+    inc.innerHTML = "";
+  }
+  document.getElementById("cmpBody").innerHTML =
+    "<tr><td>負担割合</td><td>" + r.current + "割</td><td>" + r.future + "割</td></tr>" +
+    '<tr class="' + (r.isNew2 ? "hl" : "") + '"><td>新たに2割になる対象か</td><td colspan="2">' + (r.isNew2 ? "対象です（現行1割 → 2027年8月から2割）" : "対象ではありません") + "</td></tr>";
+}
+document.querySelectorAll("input,select").forEach(function (el) {
+  el.addEventListener("input", render);
+  el.addEventListener("change", render);
+});
+render();
+</script>
+</body>
+</html>
