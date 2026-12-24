@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>任意継続 vs 国保 保険料比べ｜定年・マネー判定所</title>
+<style>
+:root{--ink:#1a1a1a;--muted:#666;--line:#ddd;--accent:#0b5fa5;--accent2:#c0392b;--bg:#f7f5f0;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;font-size:18px}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+header{border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:6px}
+.brand{font-size:15px;color:var(--muted);letter-spacing:.08em}
+h1{font-size:28px;margin:4px 0 2px;line-height:1.4}
+.ver{font-size:14px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin:14px 0}
+label{font-weight:700;display:block;margin-bottom:6px;font-size:17px}
+input[type=number]{width:100%;font-size:22px;padding:12px;border:1px solid #bbb;border-radius:8px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row>div{flex:1;min-width:200px}
+select{width:100%;font-size:19px;padding:12px;border:1px solid #bbb;border-radius:8px;background:#fff}
+.big{font-size:23px;font-weight:700}
+.note{font-size:15px;color:var(--muted)}
+.judge{border-left:5px solid var(--accent);background:#eef5fb;padding:14px 16px;border-radius:6px}
+.judge.red{border-left-color:var(--accent2);background:#fdf0ee}
+.warnbox{border:2px solid var(--accent2);background:#fdf0ee;border-radius:10px;padding:16px 20px;margin:14px 0}
+.warnbox b{color:var(--accent2)}
+footer{font-size:14px;color:var(--muted);margin-top:20px;border-top:1px solid var(--line);padding-top:10px}
+.steps{display:flex;align-items:stretch;gap:8px;margin:14px 0 4px;flex-wrap:wrap}
+.step{flex:1;min-width:150px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px}
+.step b{display:block;font-size:18px;margin-bottom:2px}
+.step .n{display:inline-block;background:var(--accent);color:#fff;border-radius:50%;width:26px;height:26px;line-height:26px;text-align:center;font-weight:700;margin-right:6px}
+.arrow{align-self:center;font-size:20px;color:var(--muted)}
+a{color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{background:#f0ede6}
+tr.hl td{background:#eef5fb;font-weight:700}
+details{margin-top:10px}
+summary{font-weight:700;cursor:pointer;font-size:17px}
+.fam{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand">定年・マネー判定所 ／ 判定所の道具箱（全員開放・登録なし）</div>
+<h1>任意継続 vs 国保 保険料比べ</h1>
+<div class="ver">初版（2026-12-17）｜ 料率は令和8年度の数値（協会けんぽ大阪支部／大阪市＝大阪府統一料率）｜ 入力値はこの端末の中だけで計算し、送信・保存しません</div>
+</header>
+
+<div class="steps">
+<div class="step"><span class="n">1</span><b>退職時の額を入れる</b>標準報酬月額と年齢</div>
+<div class="arrow">→</div>
+<div class="step"><span class="n">2</span><b>家族と前年の収入</b>国保に入る家族全員分</div>
+<div class="arrow">→</div>
+<div class="step"><span class="n">3</span><b>比べる</b>1年目・2年目の年額と差額</div>
+</div>
+
+<div class="card">
+<div class="big">前提（必ず先にお読みください）</div>
+<p style="margin:8px 0">この計算は<strong>目安</strong>です。実際の保険料は、お住まいの自治体（国保）と加入していた健康保険（任意継続）の決定通知で決まります。</p>
+<ul style="margin:8px 0;padding-left:22px">
+<li>任意継続の数値は<strong>協会けんぽ</strong>の場合です。健康保険組合は料率・上限が組合ごとに違います。</li>
+<li>任意継続の健康保険料率は、確認が取れている<strong>大阪支部 10.13％（令和8年度）</strong>を初期値にしています。他の支部の料率は推測で入れていません。お住まいの支部の料率が分かる場合は、下の「料率の手入力」で変えられます。</li>
+<li>国保の初期プリセットは<strong>大阪市（大阪府内の統一料率・令和8年度）</strong>です。国保の料率は自治体ごとに違います。他の自治体の方は、下の「料率の手入力」に自分の自治体の料率を入れられます。</li>
+<li>2年目の国保は、退職後の所得（下で入力）を前年の所得として再計算しています。国保は前年の所得が下がれば下がる仕組みです。</li>
+<li>年度が変われば料率・限度額・軽減の基準も変わります。この計算は令和8年度の数値です（確認日：2026-12-17）。</li>
+</ul>
+</div>
+
+<div class="warnbox">
+<div class="big">期限の注意（過ぎると選べなくなります）</div>
+<ul style="margin:8px 0;padding-left:22px">
+<li>任意継続の申出は、資格喪失日から <b>20日以内</b>。過ぎると任意継続は選べません。</li>
+<li>国保の加入届は、資格が生じた日から <b>14日以内</b> に市区町村へ。</li>
+<li>任意継続は途中でやめて国保へ移れます（申出により、受理された月の翌月1日に資格喪失）。</li>
+<li>会社都合（倒産・解雇・雇い止め等）の離職は、国保の保険料が安くなる<strong>軽減特例の届出</strong>を忘れずに。届出には雇用保険受給資格者証などが必要です。</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="big">1. 本人のこと</div>
+<div class="row">
+<div>
+<label for="stdMonthly">退職時の標準報酬月額（円）</label>
+<input type="number" id="stdMonthly" value="420000" min="0" step="1000">
+<div class="note">給与明細や「健康保険・厚生年金保険 被保険者標準報酬決定通知書」で確認できます。目安は退職前の月給（通勤手当などを含む総支給額）に近い額です。任意継続では上限32万円で計算します。</div>
+</div>
+<div>
+<label for="age0">本人の年齢（退職時）</label>
+<input type="number" id="age0" value="60" min="0" max="110">
+<div class="note">40〜64歳は介護保険料がかかります。</div>
+</div>
+</div>
+<div class="row" style="margin-top:12px">
+<div>
+<label for="leaveType">離職のしかた</label>
+<select id="leaveType">
+<option value="normal">定年・自己都合</option>
+<option value="involuntary">会社都合（倒産・解雇・雇い止め等／特定受給資格者・特定理由離職者）</option>
+</select>
+<div class="note">会社都合を選ぶと、国保の「非自発的軽減特例」（本人の給与所得を30/100で計算し、低所得軽減の判定にもその額を使う）を自動で適用します。特例は離職日の翌日の属する月から翌年度末までです。</div>
+</div>
+<div>
+<label for="healthRate">任意継続の健康保険料率（％）</label>
+<input type="number" id="healthRate" value="10.13" min="0" step="0.01">
+<div class="note">協会けんぽ大阪支部・令和8年度は10.13％。これに子ども・子育て支援金率0.23％と、介護保険料率1.62％（40〜64歳のみ）を自動で足します。他の支部は支部の案内で確認した料率を入れてください。</div>
+</div>
+</div>
+</div>
+
+<div class="card">
+<div class="big">2. 前年の収入（国保の計算のもと）</div>
+<p class="note" style="font-size:16px;color:var(--ink)">国保の保険料は<strong>前年（1月〜12月）の所得</strong>で決まります。給与収入を入れると、給与所得控除を引いた給与所得を自動計算します（令和7年分の方式）。源泉徴収票などで給与所得の金額が分かっている場合は、「給与所得を直接入力」にその額を入れると、そちらを優先します。</p>
+<div class="row">
+<div>
+<label for="salRev0">本人の前年の給与収入（円）</label>
+<input type="number" id="salRev0" value="6000000" min="0" step="10000">
+</div>
+<div>
+<label for="salInc0">本人の給与所得を直接入力（円・任意）</label>
+<input type="number" id="salInc0" value="" placeholder="空欄なら自動計算" min="0" step="1000">
+</div>
+</div>
+<div class="row" style="margin-top:12px">
+<div>
+<label for="penRev0">本人の前年の年金収入（円）</label>
+<input type="number" id="penRev0" value="0" min="0" step="10000">
+<div class="note">公的年金等控除を引いて雑所得を自動計算します。退職した年は通常0円です。</div>
+</div>
+<div>
+<label for="other0">本人のその他の所得（円）</label>
+<input type="number" id="other0" value="0" min="0" step="1000">
+<div class="note">事業所得・不動産所得など、所得金額そのものを入れてください。</div>
+</div>
+</div>
+<p id="incomeInfo" class="note" style="font-size:16px;color:var(--ink);margin-top:10px"></p>
+
+<div id="famWrap"></div>
+
+<details>
+<summary>家族を追加する（配偶者など、国保に入る家族）</summary>
+<p class="note" style="font-size:16px;color:var(--ink)">任意継続では、扶養に入る家族がいても保険料は変わりません。国保には「扶養」の概念がなく、加入する家族1人ごとに均等割がかかります。配偶者などが国保に入る場合は、下の欄を使ってください（最大3人まで）。使わない欄は「入れない」のままにしてください。</p>
+<div id="famForms"></div>
+</details>
+</div>
+
+<div class="card">
+<div class="big">3. 2年目の本人の収入（退職後の1年間）</div>
+<div class="row">
+<div>
+<label for="y2type">2年目の本人の収入の種類</label>
+<select id="y2type">
+<option value="pension">年金収入</option>
+<option value="salary">給与収入</option>
+<option value="other">その他の所得（所得金額）</option>
+<option value="none">収入なし</option>
+</select>
+</div>
+<div>
+<label for="y2amount">2年目の本人の収入（円）</label>
+<input type="number" id="y2amount" value="1500000" min="0" step="10000">
+<div class="note">2年目の国保は、この収入をもとにした所得で再計算します。家族の収入は1年目と同じとして計算します。年齢は全員1歳上がるものとして計算します。</div>
+</div>
+</div>
+</div>
+
+<div class="card">
+<details>
+<summary>料率の手入力（他の自治体・他の支部の場合）</summary>
+<p class="note" style="font-size:16px;color:var(--ink)">初期値は大阪市（大阪府統一料率・令和8年度）です。お住まいの自治体の案内で確認した料率に書き換えると、その料率で計算します。平等割がない区分は0円にしてください。</p>
+<div id="rateForms"></div>
+</details>
+</div>
+
+<div class="card">
+<div class="big">判定</div>
+<div class="judge" id="judgeBox"><span id="judgeText">―</span></div>
+<p id="judgeDetail" style="font-size:19px;margin:12px 0 0"></p>
+</div>
+
+<div class="card">
+<div class="big">年額の比較</div>
+<table>
+<thead><tr><th></th><th>任意継続</th><th>国保</th><th>差額（国保−任意継続）</th></tr></thead>
+<tbody id="cmpBody"></tbody>
+</table>
+<p class="note">任意継続は原則2年間同額です（料率が改定された年度はその分だけ変わります）。国保は前年の所得で毎年計算し直します。</p>
+</div>
+
+<div class="card">
+<div class="big">国保の内訳（区分ごと）</div>
+<table>
+<thead><tr><th>区分</th><th>1年目</th><th>2年目</th></tr></thead>
+<tbody id="brkBody"></tbody>
+</table>
+<p class="note" id="brkNote"></p>
+<p class="note">区分ごとの額は、所得割＋均等割＋平等割に低所得軽減（7割・5割・2割、均等割・平等割のみ）を適用し、区分ごとの賦課限度額で止めた額です。実際の決定額とは、端数処理の細部により数百円程度ずれる場合がある目安です。</p>
+</div>
+
+<div class="card">
+<div class="big">計算の前提（このアプリの式）</div>
+<table>
+<tbody>
+<tr><td style="text-align:left">任意継続（協会けんぽ）</td><td style="text-align:left">算定標準報酬月額＝min（退職時の標準報酬月額、320,000円）。月額＝算定標準報酬月額×（健康保険料率＋子ども・子育て支援金率0.23％＋介護保険料率1.62％［40〜64歳のみ］）。被扶養者の有無で金額は変わりません</td></tr>
+<tr><td style="text-align:left">国保・所得割</td><td style="text-align:left">各人の基準所得＝総所得金額等−基礎控除43万円（マイナスは0）。区分ごとに世帯の基準所得の合計×所得割率（介護分は40〜64歳の加入者の所得のみ）</td></tr>
+<tr><td style="text-align:left">国保・均等割／平等割</td><td style="text-align:left">均等割は加入者1人ごと（介護分は40〜64歳のみ、子ども分は18歳以上で均等割が少し上がります）。平等割は1世帯ごと（区分により「なし」）</td></tr>
+<tr><td style="text-align:left">低所得軽減</td><td style="text-align:left">世帯の総所得金額等が基準以下なら均等割・平等割が7割・5割・2割軽減（所得割は軽減されません）。基準は令和8年度の式で判定します。判定では、65歳以上の人の公的年金所得から15万円を控除します</td></tr>
+<tr><td style="text-align:left">非自発的軽減特例</td><td style="text-align:left">会社都合の離職（特定受給資格者・特定理由離職者）で市区町村へ届け出ると、本人の給与所得を30/100として計算します。この30/100は低所得軽減の判定所得にも適用されます</td></tr>
+<tr><td style="text-align:left">賦課限度額</td><td style="text-align:left">区分ごとに限度額があり、超えた分はかかりません（大阪市・令和8年度：医療分66万円／支援金分26万円／介護分17万円／子ども分3万円）</td></tr>
+</tbody>
+</table>
+<p class="note" style="font-size:16px;color:var(--ink)">出典：協会けんぽ大阪支部「令和8年度の保険料率」、大阪市「令和8年度大阪市国民健康保険料のお知らせ」、厚生労働省「国民健康保険の保険料・保険税について」など。率・式は一次資料で確認済みの範囲だけを使っています（確認リスト方式、確認日2026-12-17）。</p>
+</div>
+
+<div class="card">
+<p style="font-size:17px"><a href="https://www.youtube.com/@TeinenMoneyHanteisho?sub_confirmation=1"><strong>YouTube「定年・マネー判定所」をチャンネル登録</strong></a><br>制度が変わったら、この計算の前提を更新して動画でお知らせします。</p>
+<p class="note">この計算は目安です。実際の保険料は自治体・保険者からの決定通知で確認してください。取り上げてほしい題材は、動画のコメント欄で募集しています。</p>
+</div>
+
+<footer>
+定年・マネー判定所 ／ 判定所の道具箱： <a href="https://kurashi13.github.io/">kurashi13.github.io</a>（本拠地は くらし13 <a href="https://kurashi13.com">kurashi13.com</a>）
+</footer>
+</div>
+
+<script>
+// === LOGIC START ===
+// 給与所得の自動計算（令和7年分・所得税法別表第五と同じ結果になる方式。神戸市「主な所得の計算方法」令和8年度課税分で照合）
+// 収入金額÷4（1,000円未満切捨て）を B として求める
+function salaryIncomeFromRevenue(rev) {
+  rev = Math.max(0, rev || 0);
+  if (rev <= 650999) return 0;
+  if (rev < 1900000) return rev - 650000;
+  var B = Math.floor(rev / 4000) * 1000;
+  if (rev < 3600000) return Math.floor(B * 2.8 - 80000);
+  if (rev < 6600000) return Math.floor(B * 3.2 - 440000);
+  if (rev < 8500000) return Math.floor(rev * 0.9 - 1100000);
+  return rev - 1950000;
+}
+// 公的年金等に係る雑所得（年金以外の所得が1,000万円以下の場合の公的年金等控除）
+function pensionIncomeFromRevenue(rev, age) {
+  rev = Math.max(0, rev || 0);
+  if (rev <= 0) return 0;
+  var ded;
+  if (age >= 65) {
+    if (rev <= 3300000) ded = 1100000;
+    else if (rev <= 4100000) ded = rev * 0.25 + 275000;
+    else if (rev <= 7700000) ded = rev * 0.15 + 685000;
+    else if (rev <= 10000000) ded = rev * 0.05 + 1455000;
+    else ded = 1955000;
+  } else {
+    if (rev <= 1300000) ded = 600000;
+    else if (rev <= 4100000) ded = rev * 0.25 + 275000;
+    else if (rev <= 7700000) ded = rev * 0.15 + 685000;
+    else if (rev <= 10000000) ded = rev * 0.05 + 1455000;
+    else ded = 1955000;
+  }
+  return Math.max(0, Math.floor(rev - ded));
+}
+// 1人分の総所得金額等（特例適用前）
+function memberTotalIncome(m) {
+  var sal = (m.salaryIncomeOverride !== null && m.salaryIncomeOverride !== undefined && m.salaryIncomeOverride !== "")
+    ? Math.max(0, m.salaryIncomeOverride || 0)
+    : salaryIncomeFromRevenue(m.salaryRevenue);
+  var pen = pensionIncomeFromRevenue(m.pensionRevenue, m.age);
+  var other = Math.max(0, m.otherIncome || 0);
+  return { salary: sal, pension: pen, other: other, total: sal + pen + other };
+}
+var OSAKA_RATES = {
+  medical: { ratePct: 9.50, kinto: 34990, heito: 33908, cap: 660000 },
+  support: { ratePct: 3.06, kinto: 11191, heito: 10845, cap: 260000 },
+  kaigo:   { ratePct: 2.60, kinto: 18682, heito: 0,     cap: 170000 },
+  kodomo:  { ratePct: 0.28, kinto: 1745, kintoAdultExtra: 96, heito: 0, cap: 30000 }
+};
+// 低所得軽減の判定（令和8年度・TM4-016）。戻り値は軽減割合（0／0.2／0.5／0.7）
+function reductionRateFor(judgeTotal, numMembers, numSalaryEtc) {
+  var extra = 100000 * Math.max(0, numSalaryEtc - 1);
+  if (judgeTotal <= 430000 + extra) return 0.7;
+  if (judgeTotal <= 430000 + 310000 * numMembers + extra) return 0.5;
+  if (judgeTotal <= 430000 + 570000 * numMembers + extra) return 0.2;
+  return 0;
+}
+function computeKokuho(inp) {
+  // inp: { members:[{age,salaryRevenue,salaryIncomeOverride,pensionRevenue,otherIncome}], involuntary:bool, rates }
+  var rates = inp.rates;
+  var parts = inp.members.map(memberTotalIncome);
+  // 非自発的軽減：本人の給与所得だけを30/100にする（TM4-017）
+  var adjTotals = parts.map(function (p, i) {
+    if (inp.involuntary && i === 0) return p.salary * 0.3 + p.pension + p.other;
+    return p.total;
+  });
+  var adjSalary = parts.map(function (p, i) {
+    if (inp.involuntary && i === 0) return p.salary * 0.3;
+    return p.salary;
+  });
+  // 軽減の判定所得：特例の30/100を適用し、65歳以上は公的年金所得から15万円控除（TM4-025・027）
+  var judgeTotal = 0;
+  inp.members.forEach(function (m, i) {
+    var t = adjTotals[i];
+    if (m.age >= 65) t -= Math.min(150000, parts[i].pension);
+    judgeTotal += t;
+  });
+  // 給与所得者等の数：給与所得がある人＋公的年金等収入が目安を超える人
+  var numSalaryEtc = 0;
+  inp.members.forEach(function (m, i) {
+    var penLimit = m.age >= 65 ? 1100000 : 550000;
+    if (parts[i].salary > 0 || (m.pensionRevenue || 0) > penLimit) numSalaryEtc++;
+  });
+  var reduction = reductionRateFor(judgeTotal, inp.members.length, numSalaryEtc);
+  var keep = 1 - reduction; // 軽減後に払う割合（均等割・平等割のみ）
+  // 基準所得（基礎控除43万円・マイナスは0）
+  var baseAll = adjTotals.map(function (t) { return Math.max(0, t - 430000); });
+  var baseSum = baseAll.reduce(function (s, v) { return s + v; }, 0);
+  var kaigoIdx = inp.members.map(function (m, i) { return (m.age >= 40 && m.age <= 64) ? i : -1; }).filter(function (i) { return i >= 0; });
+  var baseKaigo = kaigoIdx.reduce(function (s, i) { return s + baseAll[i]; }, 0);
+  function category(r, shotokuBase, kintoTotal, heito) {
+    var shotoku = shotokuBase * r.ratePct / 100;
+    var total = Math.round(shotoku + (kintoTotal + heito) * keep);
+    return Math.min(total, r.cap);
+  }
+  var kodomoKinto = inp.members.reduce(function (s, m) {
+    return s + rates.kodomo.kinto + (m.age >= 18 ? (rates.kodomo.kintoAdultExtra || 0) : 0);
+  }, 0);
+  var medical = category(rates.medical, baseSum, rates.medical.kinto * inp.members.length, rates.medical.heito);
+  var support = category(rates.support, baseSum, rates.support.kinto * inp.members.length, rates.support.heito);
+  var kaigo = category(rates.kaigo, baseKaigo, rates.kaigo.kinto * kaigoIdx.length, rates.kaigo.heito || 0);
+  var kodomo = category(rates.kodomo, baseSum, kodomoKinto, rates.kodomo.heito || 0);
+  return {
+    medical: medical, support: support, kaigo: kaigo, kodomo: kodomo,
+    total: medical + support + kaigo + kodomo,
+    reduction: reduction, judgeTotal: judgeTotal, numSalaryEtc: numSalaryEtc,
+    baseSum: baseSum, parts: parts, adjTotals: adjTotals, adjSalary: adjSalary
+  };
+}
+function computeNiniKeizoku(inp) {
+  // inp: { standardMonthly, age, healthRatePct }
+  var capped = Math.min(Math.max(0, inp.standardMonthly || 0), 320000);
+  var ratePct = (inp.healthRatePct || 0) + 0.23 + ((inp.age >= 40 && inp.age <= 64) ? 1.62 : 0);
+  var monthly = Math.round(capped * ratePct / 100);
+  return { cappedStandard: capped, ratePct: ratePct, monthly: monthly, annual: monthly * 12 };
+}
+function computeKenpo(inp) {
+  var nini = computeNiniKeizoku(inp.nini);
+  var y1 = computeKokuho({ members: inp.membersYear1, involuntary: inp.involuntary, rates: inp.rates });
+  var y2 = computeKokuho({ members: inp.membersYear2, involuntary: inp.involuntary, rates: inp.rates });
+  return { nini: nini, year1: y1, year2: y2 };
+}
+// === LOGIC END ===
+
+function yen(v) { return Math.round(v).toLocaleString("ja-JP") + "円"; }
+function num(id) { var v = parseFloat(document.getElementById(id).value); return isNaN(v) ? 0 : v; }
+function optNum(id) { var s = document.getElementById(id).value; if (s === "") return null; var v = parseFloat(s); return isNaN(v) ? null : v; }
+
+// 家族フォーム（最大3人）
+var famForms = document.getElementById("famForms");
+for (var f = 1; f <= 3; f++) {
+  var div = document.createElement("div");
+  div.className = "fam";
+  div.innerHTML =
+    '<label>家族' + f + ' を国保に入れる</label>' +
+    '<select id="famUse' + f + '"><option value="no">入れない</option><option value="yes">入れる</option></select>' +
+    '<div class="row" style="margin-top:10px">' +
+    '<div><label>家族' + f + ' の年齢</label><input type="number" id="famAge' + f + '" value="60" min="0" max="110"></div>' +
+    '<div><label>家族' + f + ' の前年の給与収入（円）</label><input type="number" id="famSal' + f + '" value="0" min="0" step="10000"></div>' +
+    '</div><div class="row" style="margin-top:10px">' +
+    '<div><label>家族' + f + ' の前年の年金収入（円）</label><input type="number" id="famPen' + f + '" value="0" min="0" step="10000"></div>' +
+    '<div><label>家族' + f + ' のその他の所得（円）</label><input type="number" id="famOther' + f + '" value="0" min="0" step="1000"></div>' +
+    '</div>';
+  famForms.appendChild(div);
+}
+// 料率フォーム
+var rateDefs = [
+  ["medical", "医療分"], ["support", "支援金分"], ["kaigo", "介護分"], ["kodomo", "子ども・子育て支援金分"]
+];
+var rateForms = document.getElementById("rateForms");
+rateDefs.forEach(function (rd) {
+  var key = rd[0], label = rd[1], r = OSAKA_RATES[key];
+  var div = document.createElement("div");
+  div.className = "fam";
+  div.innerHTML = '<div class="big" style="font-size:19px">' + label + '</div>' +
+    '<div class="row">' +
+    '<div><label>所得割率（％）</label><input type="number" id="rate_' + key + '" value="' + r.ratePct + '" min="0" step="0.01"></div>' +
+    '<div><label>均等割（円／人）</label><input type="number" id="kinto_' + key + '" value="' + r.kinto + '" min="0" step="1"></div>' +
+    '</div><div class="row" style="margin-top:10px">' +
+    '<div><label>平等割（円／世帯）</label><input type="number" id="heito_' + key + '" value="' + r.heito + '" min="0" step="1"></div>' +
+    '<div><label>賦課限度額（円）</label><input type="number" id="cap_' + key + '" value="' + r.cap + '" min="0" step="1000"></div>' +
+    '</div>' +
+    (key === "kodomo" ? '<div class="row" style="margin-top:10px"><div><label>子ども分：18歳以上の上乗せ（円／人）</label><input type="number" id="kintoAdult_kodomo" value="96" min="0" step="1"></div><div></div></div>' : '');
+  rateForms.appendChild(div);
+});
+function readRates() {
+  var rates = {};
+  rateDefs.forEach(function (rd) {
+    var key = rd[0];
+    rates[key] = {
+      ratePct: num("rate_" + key), kinto: num("kinto_" + key),
+      heito: num("heito_" + key), cap: num("cap_" + key),
+      kintoAdultExtra: key === "kodomo" ? num("kintoAdult_kodomo") : 0
+    };
+  });
+  return rates;
+}
+function readMembers(agePlus, year2Self) {
+  var self = {
+    age: num("age0") + agePlus,
+    salaryRevenue: num("salRev0"),
+    salaryIncomeOverride: optNum("salInc0"),
+    pensionRevenue: num("penRev0"),
+    otherIncome: num("other0")
+  };
+  if (year2Self) {
+    var t = document.getElementById("y2type").value, a = num("y2amount");
+    self = { age: num("age0") + agePlus, salaryRevenue: 0, salaryIncomeOverride: null, pensionRevenue: 0, otherIncome: 0 };
+    if (t === "pension") self.pensionRevenue = a;
+    else if (t === "salary") self.salaryRevenue = a;
+    else if (t === "other") self.otherIncome = a;
+  }
+  var members = [self];
+  for (var f = 1; f <= 3; f++) {
+    if (document.getElementById("famUse" + f).value === "yes") {
+      members.push({
+        age: num("famAge" + f) + agePlus,
+        salaryRevenue: num("famSal" + f), salaryIncomeOverride: null,
+        pensionRevenue: num("famPen" + f), otherIncome: num("famOther" + f)
+      });
+    }
+  }
+  return members;
+}
+function render() {
+  var involuntary = document.getElementById("leaveType").value === "involuntary";
+  var inp = {
+    nini: { standardMonthly: num("stdMonthly"), age: num("age0"), healthRatePct: num("healthRate") },
+    membersYear1: readMembers(0, false),
+    membersYear2: readMembers(1, true),
+    involuntary: involuntary,
+    rates: readRates()
+  };
+  var r = computeKenpo(inp);
+  // 本人の所得情報
+  var p0 = r.year1.parts[0];
+  document.getElementById("incomeInfo").textContent =
+    "本人の前年の所得の内訳：給与所得 " + yen(p0.salary) + "／年金所得 " + yen(p0.pension) + "／その他の所得 " + yen(p0.other) +
+    " ＝ 総所得金額等 " + yen(p0.total) +
+    (involuntary ? "（国保では会社都合の特例で、給与所得を30/100＝" + yen(p0.salary * 0.3) + " として計算しています）" : "");
+  // 判定
+  var diff1 = r.year1.total - r.nini.annual;
+  var box = document.getElementById("judgeBox");
+  var jt = document.getElementById("judgeText");
+  var jd = document.getElementById("judgeDetail");
+  if (diff1 > 0) {
+    box.className = "judge";
+    jt.textContent = "判定（1年目）：任意継続のほうが安い";
+    jd.textContent = "差額は年 " + yen(diff1) + "（月 約" + yen(diff1 / 12) + "）。ただし2年目は国保が下がる場合があります。下の比較表で2年目も確認してください。任意継続の申出期限（20日以内）を過ぎると、この選択肢はなくなります。";
+  } else if (diff1 < 0) {
+    box.className = "judge";
+    jt.textContent = "判定（1年目）：国保のほうが安い";
+    jd.textContent = "差額は年 " + yen(-diff1) + "（月 約" + yen(-diff1 / 12) + "）。" + (involuntary ? "会社都合の軽減特例が効いています。特例は市区町村への届出が必要です。" : "任意継続の申出期限（20日以内）までは、任意継続も選べます。2年目の比較も確認してください。");
+  } else {
+    box.className = "judge red";
+    jt.textContent = "判定（1年目）：ほぼ同額";
+    jd.textContent = "1年目の年額はほぼ同じです。2年目の見込みと、給付内容の違いで判断してください。";
+  }
+  // 比較表
+  function cmpRow(label, kokuho) {
+    var d = kokuho - r.nini.annual;
+    return "<tr><td>" + label + "</td><td>" + yen(r.nini.annual) + "</td><td>" + yen(kokuho) + "</td><td>" +
+      (d === 0 ? "0円" : (d > 0 ? "+" + yen(d) + "（国保が高い）" : "−" + yen(-d) + "（国保が安い）")) + "</td></tr>";
+  }
+  document.getElementById("cmpBody").innerHTML =
+    cmpRow("1年目", r.year1.total) + cmpRow("2年目", r.year2.total) +
+    '<tr><td>任意継続の月額</td><td colspan="3">' + yen(r.nini.monthly) + "（算定標準報酬 " + yen(r.nini.cappedStandard) + " × " + r.nini.ratePct.toFixed(2) + "％）</td></tr>";
+  // 内訳
+  function brkRow(label, a, b) { return "<tr><td>" + label + "</td><td>" + yen(a) + "</td><td>" + yen(b) + "</td></tr>"; }
+  document.getElementById("brkBody").innerHTML =
+    brkRow("医療分", r.year1.medical, r.year2.medical) +
+    brkRow("支援金分", r.year1.support, r.year2.support) +
+    brkRow("介護分（40〜64歳）", r.year1.kaigo, r.year2.kaigo) +
+    brkRow("子ども・子育て支援金分", r.year1.kodomo, r.year2.kodomo) +
+    '<tr class="hl"><td>合計</td><td>' + yen(r.year1.total) + "</td><td>" + yen(r.year2.total) + "</td></tr>";
+  document.getElementById("brkNote").textContent =
+    "1年目：低所得軽減は " + (r.year1.reduction > 0 ? (r.year1.reduction * 10) + "割軽減が適用されています" : "適用されていません") +
+    "（判定所得 " + yen(r.year1.judgeTotal) + "）。2年目：" + (r.year2.reduction > 0 ? (r.year2.reduction * 10) + "割軽減が適用されています" : "適用されていません") +
+    "（判定所得 " + yen(r.year2.judgeTotal) + "）。";
+}
+document.querySelectorAll("input,select").forEach(function (el) {
+  el.addEventListener("input", render);
+  el.addEventListener("change", render);
+});
+render();
+</script>
+</body>
+</html>
