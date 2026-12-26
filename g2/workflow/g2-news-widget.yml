@@ -1,0 +1,38 @@
+name: g2-news-widget
+
+# News Scroll (Even G2) ウィジェット用 JSON の定期生成。
+# プラグイン本体とは無関係で、g2/news-widget.json だけを更新する。
+
+on:
+  schedule:
+    - cron: '*/20 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: g2-news-widget
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Generate news widget JSON
+        run: node g2/scripts/generate.mjs g2/news-widget.json
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- g2/news-widget.json; then
+            echo "no change"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add g2/news-widget.json
+            git commit -m "Update G2 news widget JSON"
+            git push
+          fi
